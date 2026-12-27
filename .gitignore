@@ -1,0 +1,9 @@
+# Nextcloud
+.nextcloudsync.log
+.sync_*.db
+.sync_*.db-shm
+.sync_*.db-wal
+
+# Python
+__pycache__/
+*.py[cod]
