@@ -1,3 +1,6 @@
+from modules.settings import load_settings
+
+
 class Comm:
     def __init__(self, commid: int = 1):
         self.commid = commid
@@ -20,6 +23,7 @@ class State:
         self.comms = {1: Comm(1), 2: Comm(2)}
         self.freqs = []
         self.logs = []
+        self.settings = load_settings()
 
     def add_log(self, entity: str, message: str):
         log_entry = Log(entity, message)
