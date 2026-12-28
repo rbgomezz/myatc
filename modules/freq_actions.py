@@ -1,6 +1,7 @@
 import time
 import threading
-
+from modules.state import State
+from modules.frases import phrase
 FREQ_TYPES = {
     "ATIS": "ATIS",
     "Delivery": "DEL",
@@ -13,14 +14,16 @@ FREQ_TYPES = {
 
 
 class Actions:
-    def __init__(self, freq_type):
+    def __init__(self, freq_type, state: State):
         self.freq_type = None
         self.curr_actions = {}
         self.auto_actions = {}
         self._lock = threading.Lock()
         self._atis_thread = None
         self._atis_stop = None
+        self.state = state
         self.change_freq(freq_type)
+        
 
     def _read_atis(self, stop_event: threading.Event, tid: int | None):
         print(f"[ATIS {tid}] iniciado", flush=True)
@@ -47,14 +50,27 @@ class Actions:
 
     def _set_actions_for_freq(self, freq_type):
         self.curr_actions = {}
-        if freq_type == "DLY" or freq_type == "DEL":
+        phase = self.state.flight_phase
+        flying = self.state.flying
+
+        # preflight, taxi, take-off, climb, cruise, descent, approach, landing, arrival
+
+        # DELIVERY
+        if freq_type == "DLY" or freq_type == "DEL" and not flying:
             self.curr_actions = {
                 "Radio check": "radio_check",
                 "Cargar plan de vuelo": "request_fp",
                 "Solicitar autorización IFR": "request_ifr_clearance",
                 "Solicitar autorización VFR": "request_vfr_clearance",
             }
-        elif freq_type == "GND":
+        elif freq_type == "DLY" or freq_type == "DEL" and flying:
+            self.curr_actions = {
+                "Radio check": "radio_check",
+                "Solicitar seguimiento de vuelo": "request_flight_following",
+            }
+
+        # GROUND    
+        elif freq_type == "GND" and phase == "preflight":
             self.curr_actions = {
                 "Solicitar GPU": "request_gpu",
                 "Solicitar pasillo": "request_jetway",
@@ -63,27 +79,56 @@ class Actions:
                 "Solicitar carga": "request_weight",
                 "Solicitar carga de combustible": "request_fuel",
                 "Solicitar rodaje a pista": "request_taxi",
-                "Solicitar rodaje a puerta de embarque": "request_taxi_gate",
-                "Solicitar rodaje a parking": "request_taxi_parking",
                 "Solicitar retroceso": "request_pushback",
             }
-        elif freq_type == "TWR":
+        elif freq_type == "GND" and phase == "taxi":
+            self.curr_actions = {
+                "Solicitar rodaje a puerta de embarque": "request_taxi_gate",
+                "Solicitar rodaje a parking": "request_taxi_parking",
+            }
+        elif freq_type == "GND" and phase == "arrival":
+            self.curr_actions = {
+                "Solicitar rodaje a puerta de embarque": "request_taxi_gate",
+                "Solicitar rodaje a parking": "request_taxi_parking",
+            }
+
+        # TOWER
+        elif freq_type == "TWR" and phase == "taxi":
             self.curr_actions = {
                 "Solicitar entrada a pista": "request_runway_entry",
+            }
+        elif freq_type == "TWR" and phase == "take-off":
+            self.curr_actions = {
                 "Solicitar autorización de despegue": "request_takeoff_clearance",
                 "Cancelar despegue": "cancel_takeoff",
+            }
+        elif freq_type == "TWR" and phase == "approach":
+            self.curr_actions = {
                 "Solicitar autorización de aterrizaje": "request_landing_clearance",
                 "Go Around": "go_around",
-                "Solicitar rodaje": "request_taxi",
             }
-        elif freq_type == "APP":
+
+        # APPROACH    
+        elif freq_type == "APP" and phase == "climb":
             self.curr_actions = {
-                "Solicitar ascenso": "request_ascend_to",
-                "Solicitar descenso": "request_descend_to",
+                "Solicitar ascenso a TOC": "request_ascend_to",
+            }
+        elif freq_type == "APP" and phase == "approach":
+            self.curr_actions = {
                 "Solicitar aproximación": "request_approach",
                 "Solicitar otra pista": "request_rwy_change",
             }
-        elif freq_type == "OCC":
+
+
+        # OCC / CC
+        elif freq_type == "OCC" and phase == "climb" or phase == "cruise":
+            self.curr_actions = {
+                "Tráfico a la vista": "traffic_in_sight",
+                "Solicitar desvío": "request_divert",
+                "MAY DAY": "may_day",
+                "PAN PAN": "pan_pan",
+            }
+        elif freq_type == "OCC" and phase == "descent":
             self.curr_actions = {
                 "Tráfico a la vista": "traffic_in_sight",
                 "Solicitar desvío": "request_divert",
@@ -91,6 +136,8 @@ class Actions:
                 "MAY DAY": "may_day",
                 "PAN PAN": "pan_pan",
             }
+        else:
+            self.curr_actions = {}
 
     def change_freq(self, freq_type):
         with self._lock:
@@ -127,18 +174,12 @@ class Actions:
                 label, command = match
 
         print(f"Executing action: {label} ({command})")
+        if command == "radio_check":
+            return phrase(command, self.state.settings.pilot_lang, callsign=self.state.callsign, freq=self.state.curr_freq())
+            
         # aquí mandas `command`
 
 
 
     def get_actions(self):
         return self.curr_actions
-
-
-if __name__ == "__main__":
-    test = Actions("ATIS")
-    time.sleep(4)
-    test.change_freq("DLY")
-    time.sleep(1)
-    print("Frecuencia actual:", test.freq_type, flush=True)
-    print("Acciones:", test.get_actions(), flush=True)

@@ -130,15 +130,27 @@ class MainWindow(QMainWindow):
         # 2. Comms en horizontal
         hlayout = QHBoxLayout()
         hlayout.setContentsMargins(0, 0, 0, 0)
-        self.comm1 = commUI(hlayout, 1, state=self.state)
-        hlayout.addSpacing(10)
-        self.comm2 = commUI(hlayout, 2, state=self.state)
-        self.comm1.talk_to(True)
+        hlayout.setSpacing(0)
+        self.comm1: commUI | None = None
+        self.comm2: commUI | None = None
 
-        self.comm1.talk_toggled.connect(self._on_comm_talk_toggled)
-        self.comm2.talk_toggled.connect(self._on_comm_talk_toggled)
-        self.comm1.switch_freq.connect(self.set_freq_actions)
-        self.comm2.switch_freq.connect(self.set_freq_actions)
+        if self.state.settings.ncomms == 2:
+            self.comm1 = commUI(hlayout, 1, state=self.state, expand=False)
+            hlayout.addStretch(1)
+            self.comm2 = commUI(hlayout, 2, state=self.state, expand=False)
+            self.comm1.talk_to(True)
+
+            self.comm1.talk_toggled.connect(self._on_comm_talk_toggled)
+            self.comm2.talk_toggled.connect(self._on_comm_talk_toggled)
+            self.comm1.switch_freq.connect(self.set_freq_actions)
+            self.comm2.switch_freq.connect(self.set_freq_actions)
+        elif self.state.settings.ncomms == 1:
+            self.comm1 = commUI(hlayout, 1, state=self.state, expand=True)
+            self.comm1.talk_to(True)
+            self.comm1.talk_toggled.connect(self._on_comm_talk_toggled)
+            self.comm1.switch_freq.connect(self.set_freq_actions)
+
+        self.state.comms[1].talking = True
 
         right_layout.addLayout(hlayout)
 
@@ -147,7 +159,7 @@ class MainWindow(QMainWindow):
         right_layout.addWidget(self.logs)
 
         # Acciones en columna izquierda
-        self.actions_ui = ActionsUI(left_layout, self.logs, "")
+        self.actions_ui = ActionsUI(left_layout, self.logs, "", self.state)
         left_layout.addStretch(1)
 
         # 4. Boton ajustes alineado con la base de la columna derecha
@@ -186,36 +198,41 @@ class MainWindow(QMainWindow):
             self.tablafreq.setItem(fila, columna, QTableWidgetItem(str(valor)))
 
     def set_freq(self, freq):
-        if self.talking_to == 1:
+        if self.talking_to == 1 and self.comm1 is not None:
             self.comm1.set_freq(freq)
             self.state.comms[1].stby = freq
-        elif self.talking_to == 2:
+        elif self.talking_to == 2 and self.comm2 is not None:
             self.comm2.set_freq(freq)
             self.state.comms[2].stby = freq
 
     def _on_comm_talk_toggled(self, comm_num: int, active: bool):
-        if not active:
-            return
-        if comm_num == 1:
-            self.comm2.talk_to(False)
-            self.comm1.talk_to(True)
-            self.talking_to = 1
-            self.state.comms[1].talking = True
-            self.state.comms[1].listening = False
-            self.state.comms[2].talking = False
-            self.state.comms[2].listening = True
-            print(self.state.curr_freq(), "TEST")
-            self.actions_ui.update_freq_type(obtener_tipo_por_frecuencia(self.state.curr_freq()) or "ATIS")
-        elif comm_num == 2:
-            self.comm1.talk_to(False)
-            self.comm2.talk_to(True)
-            self.talking_to = 2
-            self.state.comms[2].talking = True
-            self.state.comms[2].listening = False
-            self.state.comms[1].talking = False
-            self.state.comms[1].listening = True
-            print(self.state.curr_freq(), "TEST")
-            self.actions_ui.update_freq_type(obtener_tipo_por_frecuencia(self.state.curr_freq()) or "ATIS")
+        if self.state.settings.ncomms == 2:
+            if not active:
+                return
+            if comm_num == 1:
+                if self.comm2 is not None:
+                    self.comm2.talk_to(False)
+                if self.comm1 is not None:
+                    self.comm1.talk_to(True)
+                self.talking_to = 1
+                self.state.comms[1].talking = True
+                self.state.comms[1].listening = False
+                self.state.comms[2].talking = False
+                self.state.comms[2].listening = True
+                print(self.state.curr_freq(), "TEST")
+                self.actions_ui.update_freq_type(obtener_tipo_por_frecuencia(self.state.curr_freq()) or "ATIS")
+            elif comm_num == 2:
+                if self.comm1 is not None:
+                    self.comm1.talk_to(False)
+                if self.comm2 is not None:
+                    self.comm2.talk_to(True)
+                self.talking_to = 2
+                self.state.comms[2].talking = True
+                self.state.comms[2].listening = False
+                self.state.comms[1].talking = False
+                self.state.comms[1].listening = True
+                print(self.state.curr_freq(), "TEST")
+                self.actions_ui.update_freq_type(obtener_tipo_por_frecuencia(self.state.curr_freq()) or "ATIS")
 
     def _on_settings_clicked(self):
         self.settings_window = SettingsWindow(self.state)

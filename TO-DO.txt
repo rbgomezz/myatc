@@ -5,9 +5,10 @@
 - Añadir UI de acciones
     - Acciones por cada tipo de frecuencia
 - Funcion para añadir las transcripciones al cuadro
-
-# TO DO
 - Menu de ajustes persistente
     - ID Simbrief
     - Nº de Comms
+    
+# TO DO
+- Funcion para cada accion
 - Vincular con X-Plane

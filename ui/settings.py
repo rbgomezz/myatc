@@ -2,6 +2,7 @@ import math
 from PySide6.QtCore import QPoint, QRectF, QSize, Qt
 from PySide6.QtGui import QColor, QIcon, QPainter, QPen, QPixmap
 from PySide6.QtWidgets import (
+    QComboBox,
     QHBoxLayout,
     QLabel,
     QMainWindow,
@@ -92,6 +93,15 @@ class SettingsWindow(QMainWindow):
         )
         self.ncomms_input.setMaximumSize(QSize(90, 30))
 
+        pilot_lang_layout = QHBoxLayout()
+        self.pilot_lang_text = QLabel("Idioma nativo del piloto:")
+        self.pilot_lang_combo = QComboBox()
+        self.pilot_lang_combo.addItems(["ES", "EN"])
+        current_lang = getattr(self.state.settings, "pilot_lang", "ES")
+        idx = self.pilot_lang_combo.findText(str(current_lang).upper())
+        self.pilot_lang_combo.setCurrentIndex(idx if idx >= 0 else 0)
+        self.pilot_lang_combo.setMaximumSize(QSize(90, 30))
+
         simb_button_layout.addStretch(1)
         simb_button_layout.addWidget(self.simbrief_id_text)
         simb_button_layout.addWidget(self.simbrief_id_input)
@@ -102,8 +112,14 @@ class SettingsWindow(QMainWindow):
         ncomms_button_layout.addWidget(self.ncomms_input)
         ncomms_button_layout.addStretch(1)
 
+        pilot_lang_layout.addStretch(1)
+        pilot_lang_layout.addWidget(self.pilot_lang_text)
+        pilot_lang_layout.addWidget(self.pilot_lang_combo)
+        pilot_lang_layout.addStretch(1)
+
         main_layout.addLayout(simb_button_layout)
         main_layout.addLayout(ncomms_button_layout)
+        main_layout.addLayout(pilot_lang_layout)
 
         main_layout.addStretch(1)
 
@@ -120,6 +136,7 @@ class SettingsWindow(QMainWindow):
     def _on_save_clicked(self) -> None:
         simbrief_id = self.simbrief_id_input.toPlainText().strip()
         raw_ncomms = self.ncomms_input.toPlainText().strip()
+        pilot_lang = self.pilot_lang_combo.currentText()
 
         try:
             ncomms = int(raw_ncomms)
@@ -128,6 +145,10 @@ class SettingsWindow(QMainWindow):
 
         self.state.settings.simbrief_id = simbrief_id
         self.state.settings.ncomms = ncomms
+        self.state.settings.pilot_lang = pilot_lang
 
         if hasattr(self.state.settings, "save_settings"):
-            self.state.settings.save_settings(simbrief_id, ncomms)
+            try:
+                self.state.settings.save_settings(simbrief_id, ncomms, pilot_lang)
+            except TypeError:
+                self.state.settings.save_settings(simbrief_id, ncomms)

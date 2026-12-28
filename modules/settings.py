@@ -1,25 +1,40 @@
 import configparser
-from dataclasses import dataclass
 from pathlib import Path
 
 SETTINGS_PATH = Path("settings.ini")
 
-class settings():
-    def __init__(self, simbrief_id: str = "TEST1234", ncomms: int = 2):
-        self.simbrief_id = simbrief_id
-        self.ncomms = ncomms
 
-    def save_settings(self, simbrief_id: str, ncomms: int) -> None:
+class settings:
+    def __init__(
+        self,
+        simbrief_id: str = "TEST1234",
+        ncomms: int = 2,
+        pilot_lang: str = "ES",
+    ):
         self.simbrief_id = simbrief_id
         self.ncomms = ncomms
+        self.pilot_lang = pilot_lang if pilot_lang in ("ES", "EN") else "ES"
+
+    def save_settings(
+        self,
+        simbrief_id: str,
+        ncomms: int,
+        pilot_lang: str | None = None,
+    ) -> None:
+        self.simbrief_id = simbrief_id
+        self.ncomms = ncomms
+        if pilot_lang is not None:
+            self.pilot_lang = pilot_lang if pilot_lang in ("ES", "EN") else "ES"
 
         cfg = configparser.ConfigParser()
         cfg["general"] = {
             "simbrief_id": simbrief_id,
             "ncomms": str(ncomms),
+            "pilot_lang": self.pilot_lang,
         }
         with open(SETTINGS_PATH, "w", encoding="utf-8") as f:
             cfg.write(f)
+
 
 def load_settings(filepath: Path = SETTINGS_PATH) -> settings:
     cfg = configparser.ConfigParser()
@@ -27,5 +42,8 @@ def load_settings(filepath: Path = SETTINGS_PATH) -> settings:
 
     simbrief_id = cfg.get("general", "simbrief_id", fallback="")
     ncomms = cfg.getint("general", "ncomms", fallback=2)
+    pilot_lang = cfg.get("general", "pilot_lang", fallback="ES").strip().upper()
+    if pilot_lang not in ("ES", "EN"):
+        pilot_lang = "ES"
 
-    return settings(simbrief_id=simbrief_id, ncomms=ncomms)
+    return settings(simbrief_id=simbrief_id, ncomms=ncomms, pilot_lang=pilot_lang)

@@ -18,12 +18,12 @@ from ui.log import LogUI
 
 
 class ActionsUI(QObject):
-    def __init__(self, layout: QVBoxLayout, log_ui: LogUI, freq_type: str, parent: QWidget | None = None) -> None:
+    def __init__(self, layout: QVBoxLayout, log_ui: LogUI, freq_type: str, state: State, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.layout = layout
         self.log_ui = log_ui
         self.freq_type = freq_type
-        self.actions = Actions(freq_type)
+        self.actions = Actions(freq_type, state)
         self.actions_list = self.actions.get_actions()
 
         self.padding = QFrame()
@@ -81,5 +81,4 @@ class ActionsUI(QObject):
             self.buttons_layout.addWidget(action_button)
 
     def _on_action_clicked(self, action_command: Any) -> None:
-        self.actions.execute_action(action_command)
-        self.log_ui.append_log(f"Action triggered: {action_command}")
+        self.log_ui.append_log(f"Action triggered: {self.actions.execute_action(action_command)}")

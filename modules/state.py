@@ -24,10 +24,14 @@ class State:
         self.freqs = []
         self.logs = []
         self.settings = load_settings()
+        self.flight_phase = "" # preflight, taxi, take-off, climb, cruise, descent, approach, landing, arrival
+        self.flying = True
+        self.callsign = "Capitán Salami"
 
     def add_log(self, entity: str, message: str):
         log_entry = Log(entity, message)
         self.logs.append(log_entry)
 
     def curr_freq(self) -> str:
+        print(self.comms[1].talking, self.comms[2].talking)
         return self.comms[1].curr if self.comms[1].talking else self.comms[2].curr
