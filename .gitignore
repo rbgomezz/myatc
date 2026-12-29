@@ -12,3 +12,5 @@ refs-backup/
 
 voices/
 *.part
+
+frequencies.sqlite

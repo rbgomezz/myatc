@@ -1,0 +1,1578 @@
+[
+  {
+    "id": "af_ZA-google-medium",
+    "locale": "af_ZA",
+    "language": "af",
+    "country": "ZA",
+    "quality": "medium",
+    "directory": "voices\\af_ZA-google-medium"
+  },
+  {
+    "id": "ar_JO-clartts-medium",
+    "locale": "ar_JO",
+    "language": "ar",
+    "country": "JO",
+    "quality": "medium",
+    "directory": "voices\\ar_JO-clartts-medium"
+  },
+  {
+    "id": "ar_JO-kareem-low",
+    "locale": "ar_JO",
+    "language": "ar",
+    "country": "JO",
+    "quality": "low",
+    "directory": "voices\\ar_JO-kareem-low"
+  },
+  {
+    "id": "ar_JO-kareem-medium",
+    "locale": "ar_JO",
+    "language": "ar",
+    "country": "JO",
+    "quality": "medium",
+    "directory": "voices\\ar_JO-kareem-medium"
+  },
+  {
+    "id": "as_IN-rasa_female-medium",
+    "locale": "as_IN",
+    "language": "as",
+    "country": "IN",
+    "quality": "medium",
+    "directory": "voices\\as_IN-rasa_female-medium"
+  },
+  {
+    "id": "as_IN-rasa_male-medium",
+    "locale": "as_IN",
+    "language": "as",
+    "country": "IN",
+    "quality": "medium",
+    "directory": "voices\\as_IN-rasa_male-medium"
+  },
+  {
+    "id": "bg_BG-dimitar-medium",
+    "locale": "bg_BG",
+    "language": "bg",
+    "country": "BG",
+    "quality": "medium",
+    "directory": "voices\\bg_BG-dimitar-medium"
+  },
+  {
+    "id": "bn_BD-google-medium",
+    "locale": "bn_BD",
+    "language": "bn",
+    "country": "BD",
+    "quality": "medium",
+    "directory": "voices\\bn_BD-google-medium"
+  },
+  {
+    "id": "ca_ES-upc_ona-medium",
+    "locale": "ca_ES",
+    "language": "ca",
+    "country": "ES",
+    "quality": "medium",
+    "directory": "voices\\ca_ES-upc_ona-medium"
+  },
+  {
+    "id": "ca_ES-upc_ona-x_low",
+    "locale": "ca_ES",
+    "language": "ca",
+    "country": "ES",
+    "quality": "x_low",
+    "directory": "voices\\ca_ES-upc_ona-x_low"
+  },
+  {
+    "id": "ca_ES-upc_pau-x_low",
+    "locale": "ca_ES",
+    "language": "ca",
+    "country": "ES",
+    "quality": "x_low",
+    "directory": "voices\\ca_ES-upc_pau-x_low"
+  },
+  {
+    "id": "cs_CZ-jirka-low",
+    "locale": "cs_CZ",
+    "language": "cs",
+    "country": "CZ",
+    "quality": "low",
+    "directory": "voices\\cs_CZ-jirka-low"
+  },
+  {
+    "id": "cs_CZ-jirka-medium",
+    "locale": "cs_CZ",
+    "language": "cs",
+    "country": "CZ",
+    "quality": "medium",
+    "directory": "voices\\cs_CZ-jirka-medium"
+  },
+  {
+    "id": "cs_CZ-kasandra-medium",
+    "locale": "cs_CZ",
+    "language": "cs",
+    "country": "CZ",
+    "quality": "medium",
+    "directory": "voices\\cs_CZ-kasandra-medium"
+  },
+  {
+    "id": "cy_GB-bu_tts-medium",
+    "locale": "cy_GB",
+    "language": "cy",
+    "country": "GB",
+    "quality": "medium",
+    "directory": "voices\\cy_GB-bu_tts-medium"
+  },
+  {
+    "id": "cy_GB-gwryw_gogleddol-medium",
+    "locale": "cy_GB",
+    "language": "cy",
+    "country": "GB",
+    "quality": "medium",
+    "directory": "voices\\cy_GB-gwryw_gogleddol-medium"
+  },
+  {
+    "id": "da_DK-talesyntese-medium",
+    "locale": "da_DK",
+    "language": "da",
+    "country": "DK",
+    "quality": "medium",
+    "directory": "voices\\da_DK-talesyntese-medium"
+  },
+  {
+    "id": "de_DE-eva_k-x_low",
+    "locale": "de_DE",
+    "language": "de",
+    "country": "DE",
+    "quality": "x_low",
+    "directory": "voices\\de_DE-eva_k-x_low"
+  },
+  {
+    "id": "de_DE-karlsson-low",
+    "locale": "de_DE",
+    "language": "de",
+    "country": "DE",
+    "quality": "low",
+    "directory": "voices\\de_DE-karlsson-low"
+  },
+  {
+    "id": "de_DE-kerstin-low",
+    "locale": "de_DE",
+    "language": "de",
+    "country": "DE",
+    "quality": "low",
+    "directory": "voices\\de_DE-kerstin-low"
+  },
+  {
+    "id": "de_DE-kerstin-medium",
+    "locale": "de_DE",
+    "language": "de",
+    "country": "DE",
+    "quality": "medium",
+    "directory": "voices\\de_DE-kerstin-medium"
+  },
+  {
+    "id": "de_DE-mls-medium",
+    "locale": "de_DE",
+    "language": "de",
+    "country": "DE",
+    "quality": "medium",
+    "directory": "voices\\de_DE-mls-medium"
+  },
+  {
+    "id": "de_DE-pavoque-low",
+    "locale": "de_DE",
+    "language": "de",
+    "country": "DE",
+    "quality": "low",
+    "directory": "voices\\de_DE-pavoque-low"
+  },
+  {
+    "id": "de_DE-ramona-low",
+    "locale": "de_DE",
+    "language": "de",
+    "country": "DE",
+    "quality": "low",
+    "directory": "voices\\de_DE-ramona-low"
+  },
+  {
+    "id": "de_DE-thorsten-high",
+    "locale": "de_DE",
+    "language": "de",
+    "country": "DE",
+    "quality": "high",
+    "directory": "voices\\de_DE-thorsten-high"
+  },
+  {
+    "id": "de_DE-thorsten-low",
+    "locale": "de_DE",
+    "language": "de",
+    "country": "DE",
+    "quality": "low",
+    "directory": "voices\\de_DE-thorsten-low"
+  },
+  {
+    "id": "de_DE-thorsten-medium",
+    "locale": "de_DE",
+    "language": "de",
+    "country": "DE",
+    "quality": "medium",
+    "directory": "voices\\de_DE-thorsten-medium"
+  },
+  {
+    "id": "de_DE-thorsten_emotional-medium",
+    "locale": "de_DE",
+    "language": "de",
+    "country": "DE",
+    "quality": "medium",
+    "directory": "voices\\de_DE-thorsten_emotional-medium"
+  },
+  {
+    "id": "el_GR-joy-medium",
+    "locale": "el_GR",
+    "language": "el",
+    "country": "GR",
+    "quality": "medium",
+    "directory": "voices\\el_GR-joy-medium"
+  },
+  {
+    "id": "el_GR-rapunzelina-low",
+    "locale": "el_GR",
+    "language": "el",
+    "country": "GR",
+    "quality": "low",
+    "directory": "voices\\el_GR-rapunzelina-low"
+  },
+  {
+    "id": "el_GR-rapunzelina-medium",
+    "locale": "el_GR",
+    "language": "el",
+    "country": "GR",
+    "quality": "medium",
+    "directory": "voices\\el_GR-rapunzelina-medium"
+  },
+  {
+    "id": "en_GB-alan-low",
+    "locale": "en_GB",
+    "language": "en",
+    "country": "GB",
+    "quality": "low",
+    "directory": "voices\\en_GB-alan-low"
+  },
+  {
+    "id": "en_GB-alan-medium",
+    "locale": "en_GB",
+    "language": "en",
+    "country": "GB",
+    "quality": "medium",
+    "directory": "voices\\en_GB-alan-medium"
+  },
+  {
+    "id": "en_GB-alba-medium",
+    "locale": "en_GB",
+    "language": "en",
+    "country": "GB",
+    "quality": "medium",
+    "directory": "voices\\en_GB-alba-medium"
+  },
+  {
+    "id": "en_GB-aru-medium",
+    "locale": "en_GB",
+    "language": "en",
+    "country": "GB",
+    "quality": "medium",
+    "directory": "voices\\en_GB-aru-medium"
+  },
+  {
+    "id": "en_GB-cori-high",
+    "locale": "en_GB",
+    "language": "en",
+    "country": "GB",
+    "quality": "high",
+    "directory": "voices\\en_GB-cori-high"
+  },
+  {
+    "id": "en_GB-cori-medium",
+    "locale": "en_GB",
+    "language": "en",
+    "country": "GB",
+    "quality": "medium",
+    "directory": "voices\\en_GB-cori-medium"
+  },
+  {
+    "id": "en_GB-jenny_dioco-medium",
+    "locale": "en_GB",
+    "language": "en",
+    "country": "GB",
+    "quality": "medium",
+    "directory": "voices\\en_GB-jenny_dioco-medium"
+  },
+  {
+    "id": "en_GB-northern_english_male-medium",
+    "locale": "en_GB",
+    "language": "en",
+    "country": "GB",
+    "quality": "medium",
+    "directory": "voices\\en_GB-northern_english_male-medium"
+  },
+  {
+    "id": "en_GB-semaine-medium",
+    "locale": "en_GB",
+    "language": "en",
+    "country": "GB",
+    "quality": "medium",
+    "directory": "voices\\en_GB-semaine-medium"
+  },
+  {
+    "id": "en_GB-southern_english_female-low",
+    "locale": "en_GB",
+    "language": "en",
+    "country": "GB",
+    "quality": "low",
+    "directory": "voices\\en_GB-southern_english_female-low"
+  },
+  {
+    "id": "en_GB-southern_english_female-medium",
+    "locale": "en_GB",
+    "language": "en",
+    "country": "GB",
+    "quality": "medium",
+    "directory": "voices\\en_GB-southern_english_female-medium"
+  },
+  {
+    "id": "en_GB-vctk-medium",
+    "locale": "en_GB",
+    "language": "en",
+    "country": "GB",
+    "quality": "medium",
+    "directory": "voices\\en_GB-vctk-medium"
+  },
+  {
+    "id": "en_US-amy-low",
+    "locale": "en_US",
+    "language": "en",
+    "country": "US",
+    "quality": "low",
+    "directory": "voices\\en_US-amy-low"
+  },
+  {
+    "id": "en_US-amy-medium",
+    "locale": "en_US",
+    "language": "en",
+    "country": "US",
+    "quality": "medium",
+    "directory": "voices\\en_US-amy-medium"
+  },
+  {
+    "id": "en_US-arctic-medium",
+    "locale": "en_US",
+    "language": "en",
+    "country": "US",
+    "quality": "medium",
+    "directory": "voices\\en_US-arctic-medium"
+  },
+  {
+    "id": "en_US-bryce-medium",
+    "locale": "en_US",
+    "language": "en",
+    "country": "US",
+    "quality": "medium",
+    "directory": "voices\\en_US-bryce-medium"
+  },
+  {
+    "id": "en_US-danny-medium",
+    "locale": "en_US",
+    "language": "en",
+    "country": "US",
+    "quality": "medium",
+    "directory": "voices\\en_US-danny-medium"
+  },
+  {
+    "id": "en_US-hfc_female-medium",
+    "locale": "en_US",
+    "language": "en",
+    "country": "US",
+    "quality": "medium",
+    "directory": "voices\\en_US-hfc_female-medium"
+  },
+  {
+    "id": "en_US-hfc_male-medium",
+    "locale": "en_US",
+    "language": "en",
+    "country": "US",
+    "quality": "medium",
+    "directory": "voices\\en_US-hfc_male-medium"
+  },
+  {
+    "id": "en_US-hifi_tts_92-medium",
+    "locale": "en_US",
+    "language": "en",
+    "country": "US",
+    "quality": "medium",
+    "directory": "voices\\en_US-hifi_tts_92-medium"
+  },
+  {
+    "id": "en_US-joe-medium",
+    "locale": "en_US",
+    "language": "en",
+    "country": "US",
+    "quality": "medium",
+    "directory": "voices\\en_US-joe-medium"
+  },
+  {
+    "id": "en_US-john-medium",
+    "locale": "en_US",
+    "language": "en",
+    "country": "US",
+    "quality": "medium",
+    "directory": "voices\\en_US-john-medium"
+  },
+  {
+    "id": "en_US-kathleen-low",
+    "locale": "en_US",
+    "language": "en",
+    "country": "US",
+    "quality": "low",
+    "directory": "voices\\en_US-kathleen-low"
+  },
+  {
+    "id": "en_US-kathleen-medium",
+    "locale": "en_US",
+    "language": "en",
+    "country": "US",
+    "quality": "medium",
+    "directory": "voices\\en_US-kathleen-medium"
+  },
+  {
+    "id": "en_US-kristin-medium",
+    "locale": "en_US",
+    "language": "en",
+    "country": "US",
+    "quality": "medium",
+    "directory": "voices\\en_US-kristin-medium"
+  },
+  {
+    "id": "en_US-kusal-medium",
+    "locale": "en_US",
+    "language": "en",
+    "country": "US",
+    "quality": "medium",
+    "directory": "voices\\en_US-kusal-medium"
+  },
+  {
+    "id": "en_US-l2arctic-medium",
+    "locale": "en_US",
+    "language": "en",
+    "country": "US",
+    "quality": "medium",
+    "directory": "voices\\en_US-l2arctic-medium"
+  },
+  {
+    "id": "en_US-lessac-high",
+    "locale": "en_US",
+    "language": "en",
+    "country": "US",
+    "quality": "high",
+    "directory": "voices\\en_US-lessac-high"
+  },
+  {
+    "id": "en_US-lessac-low",
+    "locale": "en_US",
+    "language": "en",
+    "country": "US",
+    "quality": "low",
+    "directory": "voices\\en_US-lessac-low"
+  },
+  {
+    "id": "en_US-lessac-medium",
+    "locale": "en_US",
+    "language": "en",
+    "country": "US",
+    "quality": "medium",
+    "directory": "voices\\en_US-lessac-medium"
+  },
+  {
+    "id": "en_US-libritts-high",
+    "locale": "en_US",
+    "language": "en",
+    "country": "US",
+    "quality": "high",
+    "directory": "voices\\en_US-libritts-high"
+  },
+  {
+    "id": "en_US-libritts_r-medium",
+    "locale": "en_US",
+    "language": "en",
+    "country": "US",
+    "quality": "medium",
+    "directory": "voices\\en_US-libritts_r-medium"
+  },
+  {
+    "id": "en_US-ljspeech-high",
+    "locale": "en_US",
+    "language": "en",
+    "country": "US",
+    "quality": "high",
+    "directory": "voices\\en_US-ljspeech-high"
+  },
+  {
+    "id": "en_US-ljspeech-medium",
+    "locale": "en_US",
+    "language": "en",
+    "country": "US",
+    "quality": "medium",
+    "directory": "voices\\en_US-ljspeech-medium"
+  },
+  {
+    "id": "en_US-mike-medium",
+    "locale": "en_US",
+    "language": "en",
+    "country": "US",
+    "quality": "medium",
+    "directory": "voices\\en_US-mike-medium"
+  },
+  {
+    "id": "en_US-norman-medium",
+    "locale": "en_US",
+    "language": "en",
+    "country": "US",
+    "quality": "medium",
+    "directory": "voices\\en_US-norman-medium"
+  },
+  {
+    "id": "en_US-reza_ibrahim-medium",
+    "locale": "en_US",
+    "language": "en",
+    "country": "US",
+    "quality": "medium",
+    "directory": "voices\\en_US-reza_ibrahim-medium"
+  },
+  {
+    "id": "en_US-ryan-high",
+    "locale": "en_US",
+    "language": "en",
+    "country": "US",
+    "quality": "high",
+    "directory": "voices\\en_US-ryan-high"
+  },
+  {
+    "id": "en_US-ryan-low",
+    "locale": "en_US",
+    "language": "en",
+    "country": "US",
+    "quality": "low",
+    "directory": "voices\\en_US-ryan-low"
+  },
+  {
+    "id": "en_US-ryan-medium",
+    "locale": "en_US",
+    "language": "en",
+    "country": "US",
+    "quality": "medium",
+    "directory": "voices\\en_US-ryan-medium"
+  },
+  {
+    "id": "en_US-sam-medium",
+    "locale": "en_US",
+    "language": "en",
+    "country": "US",
+    "quality": "medium",
+    "directory": "voices\\en_US-sam-medium"
+  },
+  {
+    "id": "es_AR-daniela-high",
+    "locale": "es_AR",
+    "language": "es",
+    "country": "AR",
+    "quality": "high",
+    "directory": "voices\\es_AR-daniela-high"
+  },
+  {
+    "id": "es_ES-carlfm-medium",
+    "locale": "es_ES",
+    "language": "es",
+    "country": "ES",
+    "quality": "medium",
+    "directory": "voices\\es_ES-carlfm-medium"
+  },
+  {
+    "id": "es_ES-davefx-medium",
+    "locale": "es_ES",
+    "language": "es",
+    "country": "ES",
+    "quality": "medium",
+    "directory": "voices\\es_ES-davefx-medium"
+  },
+  {
+    "id": "es_ES-sharvard-medium",
+    "locale": "es_ES",
+    "language": "es",
+    "country": "ES",
+    "quality": "medium",
+    "directory": "voices\\es_ES-sharvard-medium"
+  },
+  {
+    "id": "es_MX-ald-medium",
+    "locale": "es_MX",
+    "language": "es",
+    "country": "MX",
+    "quality": "medium",
+    "directory": "voices\\es_MX-ald-medium"
+  },
+  {
+    "id": "es_MX-ald-x_low",
+    "locale": "es_MX",
+    "language": "es",
+    "country": "MX",
+    "quality": "x_low",
+    "directory": "voices\\es_MX-ald-x_low"
+  },
+  {
+    "id": "es_MX-claude-high",
+    "locale": "es_MX",
+    "language": "es",
+    "country": "MX",
+    "quality": "high",
+    "directory": "voices\\es_MX-claude-high"
+  },
+  {
+    "id": "et_EE-news-medium",
+    "locale": "et_EE",
+    "language": "et",
+    "country": "EE",
+    "quality": "medium",
+    "directory": "voices\\et_EE-news-medium"
+  },
+  {
+    "id": "eu_ES-antton-medium",
+    "locale": "eu_ES",
+    "language": "eu",
+    "country": "ES",
+    "quality": "medium",
+    "directory": "voices\\eu_ES-antton-medium"
+  },
+  {
+    "id": "eu_ES-maider-medium",
+    "locale": "eu_ES",
+    "language": "eu",
+    "country": "ES",
+    "quality": "medium",
+    "directory": "voices\\eu_ES-maider-medium"
+  },
+  {
+    "id": "fa_IR-amir-medium",
+    "locale": "fa_IR",
+    "language": "fa",
+    "country": "IR",
+    "quality": "medium",
+    "directory": "voices\\fa_IR-amir-medium"
+  },
+  {
+    "id": "fa_IR-ganji-medium",
+    "locale": "fa_IR",
+    "language": "fa",
+    "country": "IR",
+    "quality": "medium",
+    "directory": "voices\\fa_IR-ganji-medium"
+  },
+  {
+    "id": "fa_IR-ganji_adabi-medium",
+    "locale": "fa_IR",
+    "language": "fa",
+    "country": "IR",
+    "quality": "medium",
+    "directory": "voices\\fa_IR-ganji_adabi-medium"
+  },
+  {
+    "id": "fa_IR-gyro-medium",
+    "locale": "fa_IR",
+    "language": "fa",
+    "country": "IR",
+    "quality": "medium",
+    "directory": "voices\\fa_IR-gyro-medium"
+  },
+  {
+    "id": "fa_IR-magnoliasis-medium",
+    "locale": "fa_IR",
+    "language": "fa",
+    "country": "IR",
+    "quality": "medium",
+    "directory": "voices\\fa_IR-magnoliasis-medium"
+  },
+  {
+    "id": "fa_IR-reza_ibrahim-medium",
+    "locale": "fa_IR",
+    "language": "fa",
+    "country": "IR",
+    "quality": "medium",
+    "directory": "voices\\fa_IR-reza_ibrahim-medium"
+  },
+  {
+    "id": "fi_FI-harri-low",
+    "locale": "fi_FI",
+    "language": "fi",
+    "country": "FI",
+    "quality": "low",
+    "directory": "voices\\fi_FI-harri-low"
+  },
+  {
+    "id": "fi_FI-harri-medium",
+    "locale": "fi_FI",
+    "language": "fi",
+    "country": "FI",
+    "quality": "medium",
+    "directory": "voices\\fi_FI-harri-medium"
+  },
+  {
+    "id": "fr_FR-gilles-medium",
+    "locale": "fr_FR",
+    "language": "fr",
+    "country": "FR",
+    "quality": "medium",
+    "directory": "voices\\fr_FR-gilles-medium"
+  },
+  {
+    "id": "fr_FR-mls-medium",
+    "locale": "fr_FR",
+    "language": "fr",
+    "country": "FR",
+    "quality": "medium",
+    "directory": "voices\\fr_FR-mls-medium"
+  },
+  {
+    "id": "fr_FR-siwis-low",
+    "locale": "fr_FR",
+    "language": "fr",
+    "country": "FR",
+    "quality": "low",
+    "directory": "voices\\fr_FR-siwis-low"
+  },
+  {
+    "id": "fr_FR-siwis-medium",
+    "locale": "fr_FR",
+    "language": "fr",
+    "country": "FR",
+    "quality": "medium",
+    "directory": "voices\\fr_FR-siwis-medium"
+  },
+  {
+    "id": "fr_FR-tom-medium",
+    "locale": "fr_FR",
+    "language": "fr",
+    "country": "FR",
+    "quality": "medium",
+    "directory": "voices\\fr_FR-tom-medium"
+  },
+  {
+    "id": "fr_FR-upmc-medium",
+    "locale": "fr_FR",
+    "language": "fr",
+    "country": "FR",
+    "quality": "medium",
+    "directory": "voices\\fr_FR-upmc-medium"
+  },
+  {
+    "id": "gu_IN-google-medium",
+    "locale": "gu_IN",
+    "language": "gu",
+    "country": "IN",
+    "quality": "medium",
+    "directory": "voices\\gu_IN-google-medium"
+  },
+  {
+    "id": "he_IL-saspeech-medium",
+    "locale": "he_IL",
+    "language": "he",
+    "country": "IL",
+    "quality": "medium",
+    "directory": "voices\\he_IL-saspeech-medium"
+  },
+  {
+    "id": "hi_IN-pratham-medium",
+    "locale": "hi_IN",
+    "language": "hi",
+    "country": "IN",
+    "quality": "medium",
+    "directory": "voices\\hi_IN-pratham-medium"
+  },
+  {
+    "id": "hi_IN-priyamvada-medium",
+    "locale": "hi_IN",
+    "language": "hi",
+    "country": "IN",
+    "quality": "medium",
+    "directory": "voices\\hi_IN-priyamvada-medium"
+  },
+  {
+    "id": "hi_IN-rohan-medium",
+    "locale": "hi_IN",
+    "language": "hi",
+    "country": "IN",
+    "quality": "medium",
+    "directory": "voices\\hi_IN-rohan-medium"
+  },
+  {
+    "id": "hu_HU-anna-medium",
+    "locale": "hu_HU",
+    "language": "hu",
+    "country": "HU",
+    "quality": "medium",
+    "directory": "voices\\hu_HU-anna-medium"
+  },
+  {
+    "id": "hu_HU-berta-medium",
+    "locale": "hu_HU",
+    "language": "hu",
+    "country": "HU",
+    "quality": "medium",
+    "directory": "voices\\hu_HU-berta-medium"
+  },
+  {
+    "id": "hu_HU-imre-medium",
+    "locale": "hu_HU",
+    "language": "hu",
+    "country": "HU",
+    "quality": "medium",
+    "directory": "voices\\hu_HU-imre-medium"
+  },
+  {
+    "id": "hy_AM-gor-medium",
+    "locale": "hy_AM",
+    "language": "hy",
+    "country": "AM",
+    "quality": "medium",
+    "directory": "voices\\hy_AM-gor-medium"
+  },
+  {
+    "id": "id_ID-news_tts-medium",
+    "locale": "id_ID",
+    "language": "id",
+    "country": "ID",
+    "quality": "medium",
+    "directory": "voices\\id_ID-news_tts-medium"
+  },
+  {
+    "id": "is_IS-bui-medium",
+    "locale": "is_IS",
+    "language": "is",
+    "country": "IS",
+    "quality": "medium",
+    "directory": "voices\\is_IS-bui-medium"
+  },
+  {
+    "id": "is_IS-salka-medium",
+    "locale": "is_IS",
+    "language": "is",
+    "country": "IS",
+    "quality": "medium",
+    "directory": "voices\\is_IS-salka-medium"
+  },
+  {
+    "id": "is_IS-steinn-medium",
+    "locale": "is_IS",
+    "language": "is",
+    "country": "IS",
+    "quality": "medium",
+    "directory": "voices\\is_IS-steinn-medium"
+  },
+  {
+    "id": "is_IS-talromur-medium",
+    "locale": "is_IS",
+    "language": "is",
+    "country": "IS",
+    "quality": "medium",
+    "directory": "voices\\is_IS-talromur-medium"
+  },
+  {
+    "id": "is_IS-ugla-medium",
+    "locale": "is_IS",
+    "language": "is",
+    "country": "IS",
+    "quality": "medium",
+    "directory": "voices\\is_IS-ugla-medium"
+  },
+  {
+    "id": "it_IT-paola-medium",
+    "locale": "it_IT",
+    "language": "it",
+    "country": "IT",
+    "quality": "medium",
+    "directory": "voices\\it_IT-paola-medium"
+  },
+  {
+    "id": "it_IT-riccardo-x_low",
+    "locale": "it_IT",
+    "language": "it",
+    "country": "IT",
+    "quality": "x_low",
+    "directory": "voices\\it_IT-riccardo-x_low"
+  },
+  {
+    "id": "it_IT-serena-high",
+    "locale": "it_IT",
+    "language": "it",
+    "country": "IT",
+    "quality": "high",
+    "directory": "voices\\it_IT-serena-high"
+  },
+  {
+    "id": "it_IT-serena-medium",
+    "locale": "it_IT",
+    "language": "it",
+    "country": "IT",
+    "quality": "medium",
+    "directory": "voices\\it_IT-serena-medium"
+  },
+  {
+    "id": "ja_JP-hi_fi_captain-medium",
+    "locale": "ja_JP",
+    "language": "ja",
+    "country": "JP",
+    "quality": "medium",
+    "directory": "voices\\ja_JP-hi_fi_captain-medium"
+  },
+  {
+    "id": "ja_JP-kokoro-medium",
+    "locale": "ja_JP",
+    "language": "ja",
+    "country": "JP",
+    "quality": "medium",
+    "directory": "voices\\ja_JP-kokoro-medium"
+  },
+  {
+    "id": "ka_GE-natia-medium",
+    "locale": "ka_GE",
+    "language": "ka",
+    "country": "GE",
+    "quality": "medium",
+    "directory": "voices\\ka_GE-natia-medium"
+  },
+  {
+    "id": "kk_KZ-iseke-x_low",
+    "locale": "kk_KZ",
+    "language": "kk",
+    "country": "KZ",
+    "quality": "x_low",
+    "directory": "voices\\kk_KZ-iseke-x_low"
+  },
+  {
+    "id": "kk_KZ-issai-high",
+    "locale": "kk_KZ",
+    "language": "kk",
+    "country": "KZ",
+    "quality": "high",
+    "directory": "voices\\kk_KZ-issai-high"
+  },
+  {
+    "id": "kk_KZ-raya-x_low",
+    "locale": "kk_KZ",
+    "language": "kk",
+    "country": "KZ",
+    "quality": "x_low",
+    "directory": "voices\\kk_KZ-raya-x_low"
+  },
+  {
+    "id": "kn_IN-google-medium",
+    "locale": "kn_IN",
+    "language": "kn",
+    "country": "IN",
+    "quality": "medium",
+    "directory": "voices\\kn_IN-google-medium"
+  },
+  {
+    "id": "ko_KR-kss-medium",
+    "locale": "ko_KR",
+    "language": "ko",
+    "country": "KR",
+    "quality": "medium",
+    "directory": "voices\\ko_KR-kss-medium"
+  },
+  {
+    "id": "ku_TR-berfin_renas-medium",
+    "locale": "ku_TR",
+    "language": "ku",
+    "country": "TR",
+    "quality": "medium",
+    "directory": "voices\\ku_TR-berfin_renas-medium"
+  },
+  {
+    "id": "lb_LU-marylux-medium",
+    "locale": "lb_LU",
+    "language": "lb",
+    "country": "LU",
+    "quality": "medium",
+    "directory": "voices\\lb_LU-marylux-medium"
+  },
+  {
+    "id": "lt_LT-ingute-medium",
+    "locale": "lt_LT",
+    "language": "lt",
+    "country": "LT",
+    "quality": "medium",
+    "directory": "voices\\lt_LT-ingute-medium"
+  },
+  {
+    "id": "lt_LT-reginute1-medium",
+    "locale": "lt_LT",
+    "language": "lt",
+    "country": "LT",
+    "quality": "medium",
+    "directory": "voices\\lt_LT-reginute1-medium"
+  },
+  {
+    "id": "lv_LV-aivars-medium",
+    "locale": "lv_LV",
+    "language": "lv",
+    "country": "LV",
+    "quality": "medium",
+    "directory": "voices\\lv_LV-aivars-medium"
+  },
+  {
+    "id": "ml_IN-arjun-medium",
+    "locale": "ml_IN",
+    "language": "ml",
+    "country": "IN",
+    "quality": "medium",
+    "directory": "voices\\ml_IN-arjun-medium"
+  },
+  {
+    "id": "ml_IN-google-medium",
+    "locale": "ml_IN",
+    "language": "ml",
+    "country": "IN",
+    "quality": "medium",
+    "directory": "voices\\ml_IN-google-medium"
+  },
+  {
+    "id": "ml_IN-meera-medium",
+    "locale": "ml_IN",
+    "language": "ml",
+    "country": "IN",
+    "quality": "medium",
+    "directory": "voices\\ml_IN-meera-medium"
+  },
+  {
+    "id": "mr_IN-google-medium",
+    "locale": "mr_IN",
+    "language": "mr",
+    "country": "IN",
+    "quality": "medium",
+    "directory": "voices\\mr_IN-google-medium"
+  },
+  {
+    "id": "ne_NP-chitwan-medium",
+    "locale": "ne_NP",
+    "language": "ne",
+    "country": "NP",
+    "quality": "medium",
+    "directory": "voices\\ne_NP-chitwan-medium"
+  },
+  {
+    "id": "ne_NP-google-medium",
+    "locale": "ne_NP",
+    "language": "ne",
+    "country": "NP",
+    "quality": "medium",
+    "directory": "voices\\ne_NP-google-medium"
+  },
+  {
+    "id": "ne_NP-google-x_low",
+    "locale": "ne_NP",
+    "language": "ne",
+    "country": "NP",
+    "quality": "x_low",
+    "directory": "voices\\ne_NP-google-x_low"
+  },
+  {
+    "id": "nl_BE-flemishguy-medium",
+    "locale": "nl_BE",
+    "language": "nl",
+    "country": "BE",
+    "quality": "medium",
+    "directory": "voices\\nl_BE-flemishguy-medium"
+  },
+  {
+    "id": "nl_BE-nathalie-medium",
+    "locale": "nl_BE",
+    "language": "nl",
+    "country": "BE",
+    "quality": "medium",
+    "directory": "voices\\nl_BE-nathalie-medium"
+  },
+  {
+    "id": "nl_BE-nathalie-x_low",
+    "locale": "nl_BE",
+    "language": "nl",
+    "country": "BE",
+    "quality": "x_low",
+    "directory": "voices\\nl_BE-nathalie-x_low"
+  },
+  {
+    "id": "nl_BE-rdh-medium",
+    "locale": "nl_BE",
+    "language": "nl",
+    "country": "BE",
+    "quality": "medium",
+    "directory": "voices\\nl_BE-rdh-medium"
+  },
+  {
+    "id": "nl_BE-rdh-x_low",
+    "locale": "nl_BE",
+    "language": "nl",
+    "country": "BE",
+    "quality": "x_low",
+    "directory": "voices\\nl_BE-rdh-x_low"
+  },
+  {
+    "id": "nl_NL-alex-medium",
+    "locale": "nl_NL",
+    "language": "nl",
+    "country": "NL",
+    "quality": "medium",
+    "directory": "voices\\nl_NL-alex-medium"
+  },
+  {
+    "id": "nl_NL-mls-medium",
+    "locale": "nl_NL",
+    "language": "nl",
+    "country": "NL",
+    "quality": "medium",
+    "directory": "voices\\nl_NL-mls-medium"
+  },
+  {
+    "id": "nl_NL-pim-medium",
+    "locale": "nl_NL",
+    "language": "nl",
+    "country": "NL",
+    "quality": "medium",
+    "directory": "voices\\nl_NL-pim-medium"
+  },
+  {
+    "id": "nl_NL-ronnie-medium",
+    "locale": "nl_NL",
+    "language": "nl",
+    "country": "NL",
+    "quality": "medium",
+    "directory": "voices\\nl_NL-ronnie-medium"
+  },
+  {
+    "id": "no_NO-nvcc-medium",
+    "locale": "no_NO",
+    "language": "no",
+    "country": "NO",
+    "quality": "medium",
+    "directory": "voices\\no_NO-nvcc-medium"
+  },
+  {
+    "id": "no_NO-talesyntese-medium",
+    "locale": "no_NO",
+    "language": "no",
+    "country": "NO",
+    "quality": "medium",
+    "directory": "voices\\no_NO-talesyntese-medium"
+  },
+  {
+    "id": "or_IN-rasa_female-medium",
+    "locale": "or_IN",
+    "language": "or",
+    "country": "IN",
+    "quality": "medium",
+    "directory": "voices\\or_IN-rasa_female-medium"
+  },
+  {
+    "id": "or_IN-rasa_male-medium",
+    "locale": "or_IN",
+    "language": "or",
+    "country": "IN",
+    "quality": "medium",
+    "directory": "voices\\or_IN-rasa_male-medium"
+  },
+  {
+    "id": "pl_PL-darkman-medium",
+    "locale": "pl_PL",
+    "language": "pl",
+    "country": "PL",
+    "quality": "medium",
+    "directory": "voices\\pl_PL-darkman-medium"
+  },
+  {
+    "id": "pl_PL-gosia-medium",
+    "locale": "pl_PL",
+    "language": "pl",
+    "country": "PL",
+    "quality": "medium",
+    "directory": "voices\\pl_PL-gosia-medium"
+  },
+  {
+    "id": "pl_PL-mc_speech-medium",
+    "locale": "pl_PL",
+    "language": "pl",
+    "country": "PL",
+    "quality": "medium",
+    "directory": "voices\\pl_PL-mc_speech-medium"
+  },
+  {
+    "id": "pt_BR-cadu-medium",
+    "locale": "pt_BR",
+    "language": "pt",
+    "country": "BR",
+    "quality": "medium",
+    "directory": "voices\\pt_BR-cadu-medium"
+  },
+  {
+    "id": "pt_BR-edresson-medium",
+    "locale": "pt_BR",
+    "language": "pt",
+    "country": "BR",
+    "quality": "medium",
+    "directory": "voices\\pt_BR-edresson-medium"
+  },
+  {
+    "id": "pt_BR-faber-medium",
+    "locale": "pt_BR",
+    "language": "pt",
+    "country": "BR",
+    "quality": "medium",
+    "directory": "voices\\pt_BR-faber-medium"
+  },
+  {
+    "id": "pt_BR-jeff-medium",
+    "locale": "pt_BR",
+    "language": "pt",
+    "country": "BR",
+    "quality": "medium",
+    "directory": "voices\\pt_BR-jeff-medium"
+  },
+  {
+    "id": "pt_PT-tugão-medium",
+    "locale": "pt_PT",
+    "language": "pt",
+    "country": "PT",
+    "quality": "medium",
+    "directory": "voices\\pt_PT-tugão-medium"
+  },
+  {
+    "id": "ro_RO-mihai-medium",
+    "locale": "ro_RO",
+    "language": "ro",
+    "country": "RO",
+    "quality": "medium",
+    "directory": "voices\\ro_RO-mihai-medium"
+  },
+  {
+    "id": "ru_RU-denis-medium",
+    "locale": "ru_RU",
+    "language": "ru",
+    "country": "RU",
+    "quality": "medium",
+    "directory": "voices\\ru_RU-denis-medium"
+  },
+  {
+    "id": "ru_RU-dmitri-medium",
+    "locale": "ru_RU",
+    "language": "ru",
+    "country": "RU",
+    "quality": "medium",
+    "directory": "voices\\ru_RU-dmitri-medium"
+  },
+  {
+    "id": "ru_RU-irina-medium",
+    "locale": "ru_RU",
+    "language": "ru",
+    "country": "RU",
+    "quality": "medium",
+    "directory": "voices\\ru_RU-irina-medium"
+  },
+  {
+    "id": "ru_RU-natasha-medium",
+    "locale": "ru_RU",
+    "language": "ru",
+    "country": "RU",
+    "quality": "medium",
+    "directory": "voices\\ru_RU-natasha-medium"
+  },
+  {
+    "id": "ru_RU-ruslan-medium",
+    "locale": "ru_RU",
+    "language": "ru",
+    "country": "RU",
+    "quality": "medium",
+    "directory": "voices\\ru_RU-ruslan-medium"
+  },
+  {
+    "id": "si_LK-google-medium",
+    "locale": "si_LK",
+    "language": "si",
+    "country": "LK",
+    "quality": "medium",
+    "directory": "voices\\si_LK-google-medium"
+  },
+  {
+    "id": "sk_SK-lili-medium",
+    "locale": "sk_SK",
+    "language": "sk",
+    "country": "SK",
+    "quality": "medium",
+    "directory": "voices\\sk_SK-lili-medium"
+  },
+  {
+    "id": "sl_SI-artur-medium",
+    "locale": "sl_SI",
+    "language": "sl",
+    "country": "SI",
+    "quality": "medium",
+    "directory": "voices\\sl_SI-artur-medium"
+  },
+  {
+    "id": "sq_AL-edon-medium",
+    "locale": "sq_AL",
+    "language": "sq",
+    "country": "AL",
+    "quality": "medium",
+    "directory": "voices\\sq_AL-edon-medium"
+  },
+  {
+    "id": "sr_RS-serbski_institut-medium",
+    "locale": "sr_RS",
+    "language": "sr",
+    "country": "RS",
+    "quality": "medium",
+    "directory": "voices\\sr_RS-serbski_institut-medium"
+  },
+  {
+    "id": "st_ZA-google-medium",
+    "locale": "st_ZA",
+    "language": "st",
+    "country": "ZA",
+    "quality": "medium",
+    "directory": "voices\\st_ZA-google-medium"
+  },
+  {
+    "id": "sv_SE-alma-medium",
+    "locale": "sv_SE",
+    "language": "sv",
+    "country": "SE",
+    "quality": "medium",
+    "directory": "voices\\sv_SE-alma-medium"
+  },
+  {
+    "id": "sv_SE-lisa-medium",
+    "locale": "sv_SE",
+    "language": "sv",
+    "country": "SE",
+    "quality": "medium",
+    "directory": "voices\\sv_SE-lisa-medium"
+  },
+  {
+    "id": "sv_SE-nst-medium",
+    "locale": "sv_SE",
+    "language": "sv",
+    "country": "SE",
+    "quality": "medium",
+    "directory": "voices\\sv_SE-nst-medium"
+  },
+  {
+    "id": "sw_CD-lanfrica-medium",
+    "locale": "sw_CD",
+    "language": "sw",
+    "country": "CD",
+    "quality": "medium",
+    "directory": "voices\\sw_CD-lanfrica-medium"
+  },
+  {
+    "id": "ta_IN-google-medium",
+    "locale": "ta_IN",
+    "language": "ta",
+    "country": "IN",
+    "quality": "medium",
+    "directory": "voices\\ta_IN-google-medium"
+  },
+  {
+    "id": "te_IN-google-medium",
+    "locale": "te_IN",
+    "language": "te",
+    "country": "IN",
+    "quality": "medium",
+    "directory": "voices\\te_IN-google-medium"
+  },
+  {
+    "id": "te_IN-maya-medium",
+    "locale": "te_IN",
+    "language": "te",
+    "country": "IN",
+    "quality": "medium",
+    "directory": "voices\\te_IN-maya-medium"
+  },
+  {
+    "id": "te_IN-padmavathi-medium",
+    "locale": "te_IN",
+    "language": "te",
+    "country": "IN",
+    "quality": "medium",
+    "directory": "voices\\te_IN-padmavathi-medium"
+  },
+  {
+    "id": "te_IN-venkatesh-medium",
+    "locale": "te_IN",
+    "language": "te",
+    "country": "IN",
+    "quality": "medium",
+    "directory": "voices\\te_IN-venkatesh-medium"
+  },
+  {
+    "id": "th_TH-tsync2-medium",
+    "locale": "th_TH",
+    "language": "th",
+    "country": "TH",
+    "quality": "medium",
+    "directory": "voices\\th_TH-tsync2-medium"
+  },
+  {
+    "id": "tn_ZA-google-medium",
+    "locale": "tn_ZA",
+    "language": "tn",
+    "country": "ZA",
+    "quality": "medium",
+    "directory": "voices\\tn_ZA-google-medium"
+  },
+  {
+    "id": "tr_TR-dfki-medium",
+    "locale": "tr_TR",
+    "language": "tr",
+    "country": "TR",
+    "quality": "medium",
+    "directory": "voices\\tr_TR-dfki-medium"
+  },
+  {
+    "id": "tt_RU-issai_female-medium",
+    "locale": "tt_RU",
+    "language": "tt",
+    "country": "RU",
+    "quality": "medium",
+    "directory": "voices\\tt_RU-issai_female-medium"
+  },
+  {
+    "id": "uk_UA-lada-medium",
+    "locale": "uk_UA",
+    "language": "uk",
+    "country": "UA",
+    "quality": "medium",
+    "directory": "voices\\uk_UA-lada-medium"
+  },
+  {
+    "id": "uk_UA-lada-x_low",
+    "locale": "uk_UA",
+    "language": "uk",
+    "country": "UA",
+    "quality": "x_low",
+    "directory": "voices\\uk_UA-lada-x_low"
+  },
+  {
+    "id": "uk_UA-mykyta-high",
+    "locale": "uk_UA",
+    "language": "uk",
+    "country": "UA",
+    "quality": "high",
+    "directory": "voices\\uk_UA-mykyta-high"
+  },
+  {
+    "id": "uk_UA-oleksa-high",
+    "locale": "uk_UA",
+    "language": "uk",
+    "country": "UA",
+    "quality": "high",
+    "directory": "voices\\uk_UA-oleksa-high"
+  },
+  {
+    "id": "uk_UA-tetiana-high",
+    "locale": "uk_UA",
+    "language": "uk",
+    "country": "UA",
+    "quality": "high",
+    "directory": "voices\\uk_UA-tetiana-high"
+  },
+  {
+    "id": "uk_UA-ukrainian_tts-medium",
+    "locale": "uk_UA",
+    "language": "uk",
+    "country": "UA",
+    "quality": "medium",
+    "directory": "voices\\uk_UA-ukrainian_tts-medium"
+  },
+  {
+    "id": "ur_PK-aegis_female-medium",
+    "locale": "ur_PK",
+    "language": "ur",
+    "country": "PK",
+    "quality": "medium",
+    "directory": "voices\\ur_PK-aegis_female-medium"
+  },
+  {
+    "id": "ur_PK-fasih-medium",
+    "locale": "ur_PK",
+    "language": "ur",
+    "country": "PK",
+    "quality": "medium",
+    "directory": "voices\\ur_PK-fasih-medium"
+  },
+  {
+    "id": "vi_VN-25hours_single-low",
+    "locale": "vi_VN",
+    "language": "vi",
+    "country": "VN",
+    "quality": "low",
+    "directory": "voices\\vi_VN-25hours_single-low"
+  },
+  {
+    "id": "vi_VN-vais1000-medium",
+    "locale": "vi_VN",
+    "language": "vi",
+    "country": "VN",
+    "quality": "medium",
+    "directory": "voices\\vi_VN-vais1000-medium"
+  },
+  {
+    "id": "vi_VN-vivos-x_low",
+    "locale": "vi_VN",
+    "language": "vi",
+    "country": "VN",
+    "quality": "x_low",
+    "directory": "voices\\vi_VN-vivos-x_low"
+  },
+  {
+    "id": "xh_ZA-google-medium",
+    "locale": "xh_ZA",
+    "language": "xh",
+    "country": "ZA",
+    "quality": "medium",
+    "directory": "voices\\xh_ZA-google-medium"
+  },
+  {
+    "id": "zh_CN-chaowen-medium",
+    "locale": "zh_CN",
+    "language": "zh",
+    "country": "CN",
+    "quality": "medium",
+    "directory": "voices\\zh_CN-chaowen-medium"
+  },
+  {
+    "id": "zh_CN-huayan-medium",
+    "locale": "zh_CN",
+    "language": "zh",
+    "country": "CN",
+    "quality": "medium",
+    "directory": "voices\\zh_CN-huayan-medium"
+  },
+  {
+    "id": "zh_CN-huayan-x_low",
+    "locale": "zh_CN",
+    "language": "zh",
+    "country": "CN",
+    "quality": "x_low",
+    "directory": "voices\\zh_CN-huayan-x_low"
+  },
+  {
+    "id": "zh_CN-xiao_ya-medium",
+    "locale": "zh_CN",
+    "language": "zh",
+    "country": "CN",
+    "quality": "medium",
+    "directory": "voices\\zh_CN-xiao_ya-medium"
+  }
+]

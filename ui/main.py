@@ -17,18 +17,13 @@ from ui.actions import ActionsUI
 from ui.comms import commUI
 from ui.log import LogUI
 from ui.settings import SettingsWindow
+from modules.airfrequencies import nearby
 
-TEST_FREQS = [
-    ("124.850", "LEMD ATIS", "2 NM", "ATIS"),
-    ("168.420", "LEMD Delivery", "2 NM", "DEL"),
-    ("118.210", "LEMD Ground", "2 NM", "GND"),
-    ("335.125", "LEMD Tower", "2 NM", "TWR"),
-    ("341.675", "LEMD Approach", "2 NM", "APP"),
-    ("352.900", "Madrid Center", "2 NM", "OCC"),
-]
+# Se actualiza con las frecuencias cercanas al avión.
+AVAILABLE_FREQS = []
 
 
-def obtener_tipo_por_frecuencia(frecuencia: str, datos=TEST_FREQS, por_defecto=None) -> str | None:
+def obtener_tipo_por_frecuencia(frecuencia: str, datos=AVAILABLE_FREQS, por_defecto=None) -> str | None:
     resultado = next((fila[3] for fila in datos if fila[0] == frecuencia), por_defecto)
     print(resultado)
     return resultado
@@ -178,8 +173,25 @@ class MainWindow(QMainWindow):
         self.logs.append_log("Bienvenido al simulador de ATC. Seleccione una frecuencia para comenzar.")
 
     def init_freqs(self):
-        for freq, n, dist, freq_type in TEST_FREQS:
-            self.add_freq([freq, n, dist, freq_type])
+        self.refresh_frequencies()
+
+    def refresh_frequencies(self):
+        data = self.state.xp_data
+        rows = nearby(data.latitude, data.longitude, data.altitude_msl_m, data.altitude_agl_m)
+        if rows == AVAILABLE_FREQS:
+            return
+        selected = self.tablafreq.currentRow()
+        item = self.tablafreq.item(selected, 0) if selected >= 0 else None
+        selected_freq = item.text() if item else None
+        AVAILABLE_FREQS[:] = rows
+        self.tablafreq.setRowCount(0)
+        for row in rows:
+            self.add_freq(row)
+        if selected_freq:
+            for index, row in enumerate(rows):
+                if row[0] == selected_freq:
+                    self.tablafreq.selectRow(index)
+                    break
 
     def _on_freq_row_clicked(self, row: int, column: int) -> None:
         item_freq = self.tablafreq.item(row, 0)

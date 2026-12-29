@@ -23,6 +23,7 @@ if __name__ == "__main__":
                 if isinstance(payload, dict):
                     state.xp_data = XPData.from_payload(payload)
                     state.update_flight_phase()
+                    window.refresh_frequencies()
         except (ValueError, TypeError):
             pass
         finally:
