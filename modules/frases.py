@@ -46,6 +46,6 @@ def phrase(key: str, lang: str = "ES", **data) -> str:
         return key
 
     lang_norm = str(lang).upper()
-    template = entry.get(lang_norm) or entry.get("ES") or next(iter(entry.values()))
+    template = entry.get(lang_norm) or entry.get("EN") or next(iter(entry.values()))
     safe_data = defaultdict(lambda: "", data)
     return template.format_map(safe_data)

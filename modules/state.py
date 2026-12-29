@@ -39,10 +39,24 @@ class State:
         self.callsign = "Capitán Salami"
 
 
-    def pilot_voice(self):
-        voices = voices_for_country(self.settings.pilot_nationality)
+    def pilot_home_voice(self):
         selected = self.settings.pilot_voice
-        return next((v["id"] for v in voices if v["id"] == selected), voices[0]["id"] if voices else None)
+        if any(v["id"] == selected for v in VOICES):
+            return selected
+        return next((v["id"] for v in VOICES
+                     if v["language"].upper() == self.settings.pilot_lang), None)
+
+    def pilot_voice(self):
+        # La voz del piloto permanece fija aunque cambie el idioma de la frase.
+        return self.pilot_home_voice()
+
+    def pilot_language(self):
+        voice = self.pilot_voice()
+        home = next((v for v in VOICES if v["id"] == voice), None)
+        country = country_at(self.xp_data.latitude, self.xp_data.longitude)
+        if home and country == home["country"]:
+            return home["language"].upper()
+        return "EN"
 
     def voice_for_frequency(self, frequency: str):
         # La primera asignación se conserva durante toda la sesión.

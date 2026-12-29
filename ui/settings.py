@@ -1,8 +1,11 @@
 import math
-from PySide6.QtCore import QPoint, QRectF, QSize, Qt
+from PySide6.QtCore import QLocale, QPoint, QRectF, QSize, Qt
 from PySide6.QtGui import QColor, QIcon, QPainter, QPen, QPixmap
 from PySide6.QtWidgets import (
     QComboBox,
+    QFormLayout,
+    QLineEdit,
+    QSpinBox,
     QHBoxLayout,
     QLabel,
     QMainWindow,
@@ -13,7 +16,7 @@ from PySide6.QtWidgets import (
 )
 
 from modules.state import State
-from modules.tts import VOICES, COUNTRIES_BY_LANGUAGE, voices_for_country
+from modules.tts import VOICES
 
 
 def crear_icono_disquete(size: int = 18, color: str = "#d8dee9") -> QIcon:
@@ -64,105 +67,75 @@ class SettingsWindow(QMainWindow):
     def __init__(self, state):
         super().__init__()
         self.state = state
-        self.setWindowTitle("ConfiguraciÃ³n")
-        self.setFixedSize(QSize(600, 400))
+        self.setWindowTitle("Configuración")
+        self.setMinimumSize(480, 300)
 
-        central_widget = QWidget()
-        self.setCentralWidget(central_widget)
+        central = QWidget()
+        self.setCentralWidget(central)
+        layout = QVBoxLayout(central)
+        layout.setContentsMargins(24, 24, 24, 20)
+        layout.setSpacing(16)
 
-        main_layout = QVBoxLayout(central_widget)
-        main_layout.setContentsMargins(20, 20, 20, 20)
-        main_layout.setSpacing(10)
-
-        simb_button_layout = QHBoxLayout()
-        self.simbrief_id_text = QLabel("SimBrief ID:")
-        self.simbrief_id_input = QTextEdit()
-        self.simbrief_id_input.setPlainText(
-            self.state.settings.simbrief_id
-            if isinstance(self.state.settings.simbrief_id, str)
-            else ""
-        )
-        self.simbrief_id_input.setMaximumSize(QSize(90, 30))
-
-        ncomms_button_layout = QHBoxLayout()
-        self.ncomms_text = QLabel("Número de VHF:")
-        self.ncomms_input = QTextEdit()
-        self.ncomms_input.setPlainText(
-            str(self.state.settings.ncomms)
-            if isinstance(self.state.settings.ncomms, int)
-            else ""
-        )
-        self.ncomms_input.setMaximumSize(QSize(90, 30))
-
-
-        # El catálogo se amplía al añadir modelos a voice_catalog.json.
-        self.nationality_combo = QComboBox()
-        countries = {v["country"] for v in VOICES}
-        for codes in COUNTRIES_BY_LANGUAGE.values():
-            countries.update(codes.split())
-        self.nationality_combo.addItems(sorted(countries))
-        self.nationality_combo.setCurrentText(self.state.settings.pilot_nationality)
+        # Campos alineados y con una altura uniforme.
+        form = QFormLayout()
+        form.setHorizontalSpacing(18)
+        form.setVerticalSpacing(12)
+        self.simbrief_id_input = QLineEdit(self.state.settings.simbrief_id)
+        self.ncomms_input = QSpinBox()
+        self.ncomms_input.setRange(1, 2)
+        self.ncomms_input.setValue(self.state.settings.ncomms)
+        self.language_combo = QComboBox()
+        names = {"ES": "Español", "EN": "Inglés"}
+        for code in sorted({v["language"].upper() for v in VOICES} | {"ES", "EN"}):
+            name = names.get(code) or QLocale(code.lower()).nativeLanguageName() or code
+            self.language_combo.addItem(f"{name} ({code})", code)
+        index = self.language_combo.findData(self.state.settings.pilot_lang)
+        self.language_combo.setCurrentIndex(max(0, index))
         self.voice_combo = QComboBox()
+        self.language_combo.currentIndexChanged.connect(self._refresh_voices)
         self._refresh_voices()
-        self.nationality_combo.currentTextChanged.connect(self._refresh_voices)
-        voice_layout = QHBoxLayout()
-        voice_layout.addWidget(QLabel("Nacionalidad del piloto"))
-        voice_layout.addWidget(self.nationality_combo)
-        voice_layout.addWidget(QLabel("Voz"))
-        voice_layout.addWidget(self.voice_combo)
 
-        simb_button_layout.addStretch(1)
-        simb_button_layout.addWidget(self.simbrief_id_text)
-        simb_button_layout.addWidget(self.simbrief_id_input)
-        simb_button_layout.addStretch(1)
+        for label, widget in (("SimBrief ID", self.simbrief_id_input),
+                              ("Número de VHF", self.ncomms_input),
+                              ("Idioma del piloto", self.language_combo),
+                              ("Voz del piloto", self.voice_combo)):
+            widget.setMinimumHeight(34)
+            form.addRow(label, widget)
+        layout.addLayout(form)
+        layout.addStretch()
 
-        ncomms_button_layout.addStretch(1)
-        ncomms_button_layout.addWidget(self.ncomms_text)
-        ncomms_button_layout.addWidget(self.ncomms_input)
-        ncomms_button_layout.addStretch(1)
-
-
-        main_layout.addLayout(simb_button_layout)
-        main_layout.addLayout(ncomms_button_layout)
-        main_layout.addLayout(voice_layout)
-
-        main_layout.addStretch(1)
-
-        save_layout = QHBoxLayout()
+        buttons = QHBoxLayout()
+        buttons.addStretch()
+        close_btn = QPushButton("Cerrar")
+        close_btn.setMinimumSize(90, 34)
+        close_btn.clicked.connect(self.close)
         self.save_btn = QPushButton("Guardar")
+        self.save_btn.setMinimumSize(100, 34)
         self.save_btn.setIcon(crear_icono_disquete(18))
-        self.save_btn.setIconSize(QSize(18, 18))
         self.save_btn.clicked.connect(self._on_save_clicked)
+        buttons.addWidget(close_btn)
+        buttons.addWidget(self.save_btn)
+        layout.addLayout(buttons)
 
-        save_layout.addStretch(1)
-        save_layout.addWidget(self.save_btn)
-        main_layout.addLayout(save_layout)
-
-    def _refresh_voices(self):
+    def _refresh_voices(self, *args):
         self.voice_combo.clear()
-        for voice in voices_for_country(self.nationality_combo.currentText()):
-            self.voice_combo.addItem(voice["id"])
-        selected = self.voice_combo.findText(self.state.settings.pilot_voice)
-        if selected >= 0:
-            self.voice_combo.setCurrentIndex(selected)
+        language = self.language_combo.currentData()
+        for voice in VOICES:
+            if voice["language"].upper() == language:
+                self.voice_combo.addItem(voice["id"])
+        index = self.voice_combo.findText(self.state.settings.pilot_voice)
+        if index >= 0:
+            self.voice_combo.setCurrentIndex(index)
 
-    def _on_save_clicked(self) -> None:
-        simbrief_id = self.simbrief_id_input.toPlainText().strip()
-        raw_ncomms = self.ncomms_input.toPlainText().strip()
-
-        try:
-            ncomms = int(raw_ncomms)
-        except ValueError:
-            ncomms = self.state.settings.ncomms
-
-        with self.state._voice_lock:
-            self.state.frequency_voices.clear()
-        self.state.settings.simbrief_id = simbrief_id
-        self.state.settings.ncomms = ncomms
-
-        if hasattr(self.state.settings, "save_settings"):
-            try:
-                self.state.settings.save_settings(simbrief_id, ncomms, 
-                                                  self.nationality_combo.currentText(), self.voice_combo.currentText())
-            except TypeError:
-                self.state.settings.save_settings(simbrief_id, ncomms)
+    def _on_save_clicked(self):
+        old_voice = self.state.pilot_home_voice()
+        self.state.settings.save_settings(
+            self.simbrief_id_input.text().strip(),
+            self.ncomms_input.value(),
+            pilot_lang=self.language_combo.currentData(),
+            pilot_voice=self.voice_combo.currentText(),
+        )
+        if old_voice != self.state.pilot_home_voice():
+            with self.state._voice_lock:
+                self.state.frequency_voices.clear()
+        self.close()

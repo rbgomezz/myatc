@@ -200,7 +200,7 @@ class Actions:
         print(f"Executing action: {label} ({command})")
         from modules.frases import PILOT_PHRASES
         if command in PILOT_PHRASES:
-            return phrase(command, self.state.settings.pilot_lang, callsign=self.state.callsign,
+            return phrase(command, self.state.pilot_language(), callsign=self.state.callsign,
                           freq=self.frequency or self.state.curr_freq())
         return None
 
