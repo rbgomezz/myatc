@@ -2,14 +2,41 @@ from collections import defaultdict
 
 PILOT_PHRASES = {
     "radio_check": {
-        "ES": "{callsign}, comprobación de radio en {freq}, le recibo.",
-        "EN": "{callsign}, radio check on {freq}, reading you.",
+        "ES": "{callsign}, comprobación de radio en {freq}.",
+        "EN": "{callsign}, radio check on {freq}.",
     },
     "request_flight_following": {
         "ES": "{callsign}, solicito seguimiento de vuelo a {dest} a {alt}.",
         "EN": "{callsign}, request flight following to {dest} at {alt}.",
     },
+    "read_atis": {
+        "ES": "ATIS {icao}. Viento {direction} a {wind}. Visibilidad {visibility}. "
+              "Temperatura {temperature}. Estado de pista {runway}.",
+        "EN": "ATIS {icao}. Wind {direction} at {wind}. Visibility {visibility}. "
+              "Temperature {temperature}. Runway condition {runway}.",
+    },
 }
+
+
+# Respuestas asociadas a las claves de PILOT_PHRASES.
+ATC_RESPONSES = {
+    "radio_check": {
+        "ES": "{callsign}, le recibo cinco de cinco.",
+        "EN": "{callsign}, reading you five by five.",
+    },
+    "request_flight_following": {
+        "ES": "{callsign}, recibido, mantenga escucha.",
+        "EN": "{callsign}, roger, standby.",
+    },
+}
+
+
+def atc_response(key: str, lang: str = "ES", **data) -> str | None:
+    entry = ATC_RESPONSES.get(key)
+    if entry is None:
+        return None
+    template = entry.get(lang.upper(), entry["EN"])
+    return template.format_map(defaultdict(lambda: "", data))
 
 
 def phrase(key: str, lang: str = "ES", **data) -> str:

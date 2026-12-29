@@ -1,0 +1,428 @@
+[
+  {
+    "id": "af_ZA-google-medium",
+    "locale": "af_ZA",
+    "language": "af",
+    "country": "ZA"
+  },
+  {
+    "id": "ar_JO-clartts-medium",
+    "locale": "ar_JO",
+    "language": "ar",
+    "country": "JO"
+  },
+  {
+    "id": "as_IN-rasa_female-medium",
+    "locale": "as_IN",
+    "language": "as",
+    "country": "IN"
+  },
+  {
+    "id": "bg_BG-dimitar-medium",
+    "locale": "bg_BG",
+    "language": "bg",
+    "country": "BG"
+  },
+  {
+    "id": "bn_BD-google-medium",
+    "locale": "bn_BD",
+    "language": "bn",
+    "country": "BD"
+  },
+  {
+    "id": "ca_ES-upc_ona-medium",
+    "locale": "ca_ES",
+    "language": "ca",
+    "country": "ES"
+  },
+  {
+    "id": "cs_CZ-jirka-medium",
+    "locale": "cs_CZ",
+    "language": "cs",
+    "country": "CZ"
+  },
+  {
+    "id": "cy_GB-bu_tts-medium",
+    "locale": "cy_GB",
+    "language": "cy",
+    "country": "GB"
+  },
+  {
+    "id": "da_DK-talesyntese-medium",
+    "locale": "da_DK",
+    "language": "da",
+    "country": "DK"
+  },
+  {
+    "id": "de_DE-kerstin-medium",
+    "locale": "de_DE",
+    "language": "de",
+    "country": "DE"
+  },
+  {
+    "id": "el_GR-joy-medium",
+    "locale": "el_GR",
+    "language": "el",
+    "country": "GR"
+  },
+  {
+    "id": "en_GB-alan-medium",
+    "locale": "en_GB",
+    "language": "en",
+    "country": "GB"
+  },
+  {
+    "id": "en_US-amy-medium",
+    "locale": "en_US",
+    "language": "en",
+    "country": "US"
+  },
+  {
+    "id": "es_ES-carlfm-medium",
+    "locale": "es_ES",
+    "language": "es",
+    "country": "ES"
+  },
+  {
+    "id": "es_MX-ald-medium",
+    "locale": "es_MX",
+    "language": "es",
+    "country": "MX"
+  },
+  {
+    "id": "et_EE-news-medium",
+    "locale": "et_EE",
+    "language": "et",
+    "country": "EE"
+  },
+  {
+    "id": "eu_ES-antton-medium",
+    "locale": "eu_ES",
+    "language": "eu",
+    "country": "ES"
+  },
+  {
+    "id": "fa_IR-amir-medium",
+    "locale": "fa_IR",
+    "language": "fa",
+    "country": "IR"
+  },
+  {
+    "id": "fi_FI-harri-medium",
+    "locale": "fi_FI",
+    "language": "fi",
+    "country": "FI"
+  },
+  {
+    "id": "fr_FR-gilles-medium",
+    "locale": "fr_FR",
+    "language": "fr",
+    "country": "FR"
+  },
+  {
+    "id": "gu_IN-google-medium",
+    "locale": "gu_IN",
+    "language": "gu",
+    "country": "IN"
+  },
+  {
+    "id": "he_IL-saspeech-medium",
+    "locale": "he_IL",
+    "language": "he",
+    "country": "IL"
+  },
+  {
+    "id": "hi_IN-pratham-medium",
+    "locale": "hi_IN",
+    "language": "hi",
+    "country": "IN"
+  },
+  {
+    "id": "hu_HU-anna-medium",
+    "locale": "hu_HU",
+    "language": "hu",
+    "country": "HU"
+  },
+  {
+    "id": "hy_AM-gor-medium",
+    "locale": "hy_AM",
+    "language": "hy",
+    "country": "AM"
+  },
+  {
+    "id": "id_ID-news_tts-medium",
+    "locale": "id_ID",
+    "language": "id",
+    "country": "ID"
+  },
+  {
+    "id": "is_IS-bui-medium",
+    "locale": "is_IS",
+    "language": "is",
+    "country": "IS"
+  },
+  {
+    "id": "it_IT-paola-medium",
+    "locale": "it_IT",
+    "language": "it",
+    "country": "IT"
+  },
+  {
+    "id": "ja_JP-hi_fi_captain-medium",
+    "locale": "ja_JP",
+    "language": "ja",
+    "country": "JP"
+  },
+  {
+    "id": "ka_GE-natia-medium",
+    "locale": "ka_GE",
+    "language": "ka",
+    "country": "GE"
+  },
+  {
+    "id": "kn_IN-google-medium",
+    "locale": "kn_IN",
+    "language": "kn",
+    "country": "IN"
+  },
+  {
+    "id": "ko_KR-kss-medium",
+    "locale": "ko_KR",
+    "language": "ko",
+    "country": "KR"
+  },
+  {
+    "id": "ku_TR-berfin_renas-medium",
+    "locale": "ku_TR",
+    "language": "ku",
+    "country": "TR"
+  },
+  {
+    "id": "lb_LU-marylux-medium",
+    "locale": "lb_LU",
+    "language": "lb",
+    "country": "LU"
+  },
+  {
+    "id": "lt_LT-ingute-medium",
+    "locale": "lt_LT",
+    "language": "lt",
+    "country": "LT"
+  },
+  {
+    "id": "lv_LV-aivars-medium",
+    "locale": "lv_LV",
+    "language": "lv",
+    "country": "LV"
+  },
+  {
+    "id": "ml_IN-arjun-medium",
+    "locale": "ml_IN",
+    "language": "ml",
+    "country": "IN"
+  },
+  {
+    "id": "mr_IN-google-medium",
+    "locale": "mr_IN",
+    "language": "mr",
+    "country": "IN"
+  },
+  {
+    "id": "ne_NP-chitwan-medium",
+    "locale": "ne_NP",
+    "language": "ne",
+    "country": "NP"
+  },
+  {
+    "id": "nl_BE-flemishguy-medium",
+    "locale": "nl_BE",
+    "language": "nl",
+    "country": "BE"
+  },
+  {
+    "id": "nl_NL-alex-medium",
+    "locale": "nl_NL",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "no_NO-nvcc-medium",
+    "locale": "no_NO",
+    "language": "no",
+    "country": "NO"
+  },
+  {
+    "id": "or_IN-rasa_female-medium",
+    "locale": "or_IN",
+    "language": "or",
+    "country": "IN"
+  },
+  {
+    "id": "pl_PL-darkman-medium",
+    "locale": "pl_PL",
+    "language": "pl",
+    "country": "PL"
+  },
+  {
+    "id": "pt_BR-cadu-medium",
+    "locale": "pt_BR",
+    "language": "pt",
+    "country": "BR"
+  },
+  {
+    "id": "pt_PT-tugão-medium",
+    "locale": "pt_PT",
+    "language": "pt",
+    "country": "PT"
+  },
+  {
+    "id": "ro_RO-mihai-medium",
+    "locale": "ro_RO",
+    "language": "ro",
+    "country": "RO"
+  },
+  {
+    "id": "ru_RU-denis-medium",
+    "locale": "ru_RU",
+    "language": "ru",
+    "country": "RU"
+  },
+  {
+    "id": "si_LK-google-medium",
+    "locale": "si_LK",
+    "language": "si",
+    "country": "LK"
+  },
+  {
+    "id": "sk_SK-lili-medium",
+    "locale": "sk_SK",
+    "language": "sk",
+    "country": "SK"
+  },
+  {
+    "id": "sl_SI-artur-medium",
+    "locale": "sl_SI",
+    "language": "sl",
+    "country": "SI"
+  },
+  {
+    "id": "sq_AL-edon-medium",
+    "locale": "sq_AL",
+    "language": "sq",
+    "country": "AL"
+  },
+  {
+    "id": "sr_RS-serbski_institut-medium",
+    "locale": "sr_RS",
+    "language": "sr",
+    "country": "RS"
+  },
+  {
+    "id": "st_ZA-google-medium",
+    "locale": "st_ZA",
+    "language": "st",
+    "country": "ZA"
+  },
+  {
+    "id": "sv_SE-alma-medium",
+    "locale": "sv_SE",
+    "language": "sv",
+    "country": "SE"
+  },
+  {
+    "id": "sw_CD-lanfrica-medium",
+    "locale": "sw_CD",
+    "language": "sw",
+    "country": "CD"
+  },
+  {
+    "id": "ta_IN-google-medium",
+    "locale": "ta_IN",
+    "language": "ta",
+    "country": "IN"
+  },
+  {
+    "id": "te_IN-google-medium",
+    "locale": "te_IN",
+    "language": "te",
+    "country": "IN"
+  },
+  {
+    "id": "th_TH-tsync2-medium",
+    "locale": "th_TH",
+    "language": "th",
+    "country": "TH"
+  },
+  {
+    "id": "tn_ZA-google-medium",
+    "locale": "tn_ZA",
+    "language": "tn",
+    "country": "ZA"
+  },
+  {
+    "id": "tr_TR-dfki-medium",
+    "locale": "tr_TR",
+    "language": "tr",
+    "country": "TR"
+  },
+  {
+    "id": "tt_RU-issai_female-medium",
+    "locale": "tt_RU",
+    "language": "tt",
+    "country": "RU"
+  },
+  {
+    "id": "uk_UA-lada-medium",
+    "locale": "uk_UA",
+    "language": "uk",
+    "country": "UA"
+  },
+  {
+    "id": "ur_PK-aegis_female-medium",
+    "locale": "ur_PK",
+    "language": "ur",
+    "country": "PK"
+  },
+  {
+    "id": "vi_VN-vais1000-medium",
+    "locale": "vi_VN",
+    "language": "vi",
+    "country": "VN"
+  },
+  {
+    "id": "xh_ZA-google-medium",
+    "locale": "xh_ZA",
+    "language": "xh",
+    "country": "ZA"
+  },
+  {
+    "id": "zh_CN-chaowen-medium",
+    "locale": "zh_CN",
+    "language": "zh",
+    "country": "CN"
+  },
+  {
+    "id": "es_AR-daniela-high",
+    "locale": "es_AR",
+    "language": "es",
+    "country": "AR"
+  },
+  {
+    "id": "kk_KZ-iseke-x_low",
+    "locale": "kk_KZ",
+    "language": "kk",
+    "country": "KZ"
+  },
+  {
+    "id": "es_ES-davefx-medium",
+    "locale": "es_ES",
+    "language": "es",
+    "country": "ES"
+  },
+  {
+    "id": "en_US-ryan-medium",
+    "locale": "en_US",
+    "language": "en",
+    "country": "US"
+  }
+]

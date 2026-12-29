@@ -187,7 +187,7 @@ class MainWindow(QMainWindow):
         self.set_freq(freq)
 
     def set_freq_actions(self, comm_num: int, freq: str):
-        self.actions_ui.update_freq_type(obtener_tipo_por_frecuencia(freq) or "ATIS")
+        self.actions_ui.update_freq_type(obtener_tipo_por_frecuencia(freq) or "ATIS", freq)
         print(self.actions_ui.freq_type, "freq_type updated")
         self.actions_ui.display_actions()
 
@@ -220,7 +220,7 @@ class MainWindow(QMainWindow):
                 self.state.comms[2].talking = False
                 self.state.comms[2].listening = True
                 print(self.state.curr_freq(), "TEST")
-                self.actions_ui.update_freq_type(obtener_tipo_por_frecuencia(self.state.curr_freq()) or "ATIS")
+                self.actions_ui.update_freq_type(obtener_tipo_por_frecuencia(self.state.curr_freq()) or "ATIS", self.state.curr_freq())
             elif comm_num == 2:
                 if self.comm1 is not None:
                     self.comm1.talk_to(False)
@@ -232,7 +232,7 @@ class MainWindow(QMainWindow):
                 self.state.comms[1].talking = False
                 self.state.comms[1].listening = True
                 print(self.state.curr_freq(), "TEST")
-                self.actions_ui.update_freq_type(obtener_tipo_por_frecuencia(self.state.curr_freq()) or "ATIS")
+                self.actions_ui.update_freq_type(obtener_tipo_por_frecuencia(self.state.curr_freq()) or "ATIS", self.state.curr_freq())
 
     def _on_settings_clicked(self):
         self.settings_window = SettingsWindow(self.state)

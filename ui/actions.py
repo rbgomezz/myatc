@@ -1,4 +1,6 @@
 import sys
+import threading
+from modules.tts import speak
 from typing import Any
 from PySide6.QtCore import QObject, Qt, Signal
 from modules.state import State
@@ -18,12 +20,15 @@ from ui.log import LogUI
 
 
 class ActionsUI(QObject):
+    atis_message = Signal(str)
+
     def __init__(self, layout: QVBoxLayout, log_ui: LogUI, freq_type: str, state: State, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.layout = layout
         self.log_ui = log_ui
         self.freq_type = freq_type
-        self.actions = Actions(freq_type, state)
+        self.atis_message.connect(self.log_ui.append_log, Qt.ConnectionType.QueuedConnection)
+        self.actions = Actions(freq_type, state, on_atis=self.atis_message.emit)
         self.actions_list = self.actions.get_actions()
 
         self.padding = QFrame()
@@ -52,9 +57,9 @@ class ActionsUI(QObject):
 
         self.display_actions()
 
-    def update_freq_type(self, freq_type: str) -> None:
+    def update_freq_type(self, freq_type: str, frequency: str | None = None) -> None:
         self.freq_type = freq_type if freq_type is not None else "ATIS"
-        self.actions.change_freq(self.freq_type)
+        self.actions.change_freq(self.freq_type, frequency)
         self.actions_list = self.actions.get_actions()
         self.display_actions()
         print(f"ActionsUI freq_type updated to: {self.freq_type}")
@@ -81,4 +86,8 @@ class ActionsUI(QObject):
             self.buttons_layout.addWidget(action_button)
 
     def _on_action_clicked(self, action_command: Any) -> None:
-        self.log_ui.append_log(f"Action triggered: {self.actions.execute_action(action_command)}")
+        result = self.actions.execute_action(action_command)
+        self.log_ui.append_log(f"Action triggered: {result}")
+        if isinstance(result, str):
+            threading.Thread(target=self.actions.play_dialogue,
+                             args=(action_command, result, self.atis_message.emit), daemon=True).start()

@@ -1,7 +1,8 @@
 import time
 import threading
 from modules.state import State
-from modules.frases import phrase
+from modules.frases import phrase, atc_response
+from modules.tts import speak, stop_audio, voice_language, localized_weather
 FREQ_TYPES = {
     "ATIS": "ATIS",
     "Delivery": "DEL",
@@ -14,7 +15,8 @@ FREQ_TYPES = {
 
 
 class Actions:
-    def __init__(self, freq_type, state: State):
+    def __init__(self, freq_type, state: State, on_atis=None):
+        self.frequency = ""
         self.freq_type = None
         self.curr_actions = {}
         self.auto_actions = {}
@@ -22,19 +24,38 @@ class Actions:
         self._atis_thread = None
         self._atis_stop = None
         self.state = state
+        self.on_atis = on_atis
         self.change_freq(freq_type)
         
 
     def _read_atis(self, stop_event: threading.Event, tid: int | None):
-        print(f"[ATIS {tid}] iniciado", flush=True)
         while not stop_event.is_set():
-            print(f"[ATIS {tid}] Playing ATIS", flush=True)
-            triggered = stop_event.wait(timeout=3.0)
-            print(f"[ATIS {tid}] wait() -> triggered={triggered}", flush=True)
-            if triggered:
-                break
-        print(f"[ATIS {tid}] detenido limpiamente", flush=True)
+            data = self.state.xp_data
+            voice = self.state.voice_for_frequency(self.frequency or self.state.curr_freq())
+            language = voice_language(voice)
+            lang = "ES" if language == "es" else "EN"
 
+            def number(value, suffix):
+                return f"{value:.0f}{suffix}" if isinstance(value, (int, float)) else "—"
+
+            wind = number(data.wind_speed_kt, " kt")
+            direction = number(data.wind_direction_deg, "°")
+            visibility = number(data.visibility_km, " km")
+            temperature = number(data.temperature_c, " °C")
+            runway = data.runway_condition or "—"
+            if lang != "EN":
+                runway = {"dry": "seca", "wet": "mojada", "puddles": "con charcos",
+                          "snow": "con nieve", "ice": "con hielo",
+                          "snow_ice": "con nieve y hielo"}.get(runway, runway)
+            message = phrase("read_atis", lang, icao="", direction=direction, wind=wind,
+                             visibility=visibility, temperature=temperature, runway=runway)
+            if language not in ("es", "en"):
+                message = localized_weather(language, direction, wind, visibility, temperature)
+            if self.on_atis is not None:
+                self.on_atis(message)
+            speak(message, voice, stop_event)
+            if stop_event.wait(timeout=3.0):
+                break
 
     def _stop_atis(self):
         thread = self._atis_thread
@@ -43,10 +64,8 @@ class Actions:
         self._atis_stop = None
 
         if thread is not None and event is not None:
-            print(f"[MAIN] disparando event.set() para hilo {thread.ident}", flush=True)
             event.set()
-            thread.join(timeout=5)
-            print(f"[MAIN] is_alive() tras join = {thread.is_alive()}", flush=True)
+            stop_audio()
 
     def _set_actions_for_freq(self, freq_type):
         self.curr_actions = {}
@@ -139,8 +158,13 @@ class Actions:
         else:
             self.curr_actions = {}
 
-    def change_freq(self, freq_type):
+    def change_freq(self, freq_type, frequency=None):
+        if frequency:
+            # La búsqueda geográfica puede tardar la primera vez.
+            threading.Thread(target=self.state.voice_for_frequency, args=(frequency,), daemon=True).start()
         with self._lock:
+            if frequency is not None:
+                self.frequency = frequency
             self.freq_type = freq_type
             self._set_actions_for_freq(freq_type)
 
@@ -174,12 +198,27 @@ class Actions:
                 label, command = match
 
         print(f"Executing action: {label} ({command})")
-        if command == "radio_check":
-            return phrase(command, self.state.settings.pilot_lang, callsign=self.state.callsign, freq=self.state.curr_freq())
-            
-        # aquí mandas `command`
+        from modules.frases import PILOT_PHRASES
+        if command in PILOT_PHRASES:
+            return phrase(command, self.state.settings.pilot_lang, callsign=self.state.callsign,
+                          freq=self.frequency or self.state.curr_freq())
+        return None
+
+    def play_dialogue(self, command, pilot_message, on_response):
+        # La voz ATC se reserva con la misma regla de exclusividad que ATIS.
+        from modules.tts import voice_language
+        frequency = self.frequency or self.state.curr_freq()
+        voice = self.state.voice_for_frequency(frequency)
+        lang = "ES" if voice_language(voice) == "es" else "EN"
+        response = atc_response(command, lang, callsign=self.state.callsign)
+        stop = threading.Event()
+        speak(pilot_message, self.state.pilot_voice(), stop)
+        if response and voice:
+            on_response(response)
+            speak(response, voice, stop, radio=True)
 
 
 
     def get_actions(self):
         return self.curr_actions
+
