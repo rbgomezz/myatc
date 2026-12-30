@@ -1,6 +1,7 @@
 import time
 import threading
 from modules.state import State
+from modules.icao import atis_airport, spell_icao
 from modules.frases import phrase, atc_response
 from modules.tts import speak, stop_audio, voice_language, localized_weather
 FREQ_TYPES = {
@@ -26,6 +27,7 @@ class Actions:
         self.state = state
         self.on_atis = on_atis
         self.change_freq(freq_type)
+        self.act_data = {}
         
 
     def _read_atis(self, stop_event: threading.Event, tid: int | None):
@@ -47,10 +49,14 @@ class Actions:
                 runway = {"dry": "seca", "wet": "mojada", "puddles": "con charcos",
                           "snow": "con nieve", "ice": "con hielo",
                           "snow_ice": "con nieve y hielo"}.get(runway, runway)
-            message = phrase("read_atis", lang, icao="", direction=direction, wind=wind,
+            airport = atis_airport(data.latitude, data.longitude, self.frequency)
+            spoken_icao = spell_icao(airport) if airport else ""
+            message = phrase("read_atis", lang, icao=spoken_icao, direction=direction, wind=wind,
                              visibility=visibility, temperature=temperature, runway=runway)
             if language not in ("es", "en"):
                 message = localized_weather(language, direction, wind, visibility, temperature)
+                if spoken_icao:
+                    message = f"{spoken_icao}. {message}"
             if self.on_atis is not None:
                 self.on_atis(message)
             speak(message, voice, stop_event)
@@ -194,31 +200,90 @@ class Actions:
                 )
                 if match is None:
                     print(f"Action '{action}' not found for frequency type '{self.freq_type}'")
-                    return
+                    return None
                 label, command = match
 
+        self.act_data = {}
         print(f"Executing action: {label} ({command})")
         from modules.frases import PILOT_PHRASES
+
+        if command == "request_fp":
+            if self.state.load_fp() and self.state.flight_plan is not None:
+                self.summary = self.state.flight_plan.to_summary()
+                self.act_data = {
+                    "callsign": self.state.callsign,
+                    "dep": spell_icao(self.summary.get("origin")),
+                    "arr": spell_icao(self.summary.get("destination")),
+                }
+                return {
+                    "action": phrase(command, self.state.pilot_language(), **self.act_data),
+                    "_command": command,
+                }
+            command = "fp_not_loaded"
+            self.act_data = {}
+            return {
+                "action": phrase(command, self.state.pilot_language(), **self.act_data),
+                "_command": command,
+            }
+
+        if command == "request_ifr_clearance":
+            if self.state.flight_plan is not None:
+                summary = getattr(self, "summary", None) or self.state.flight_plan.to_summary()
+                self.summary = summary
+                self.act_data = {
+                    "callsign": self.state.callsign,
+                    "dep": spell_icao(summary.get("origin")),
+                    "arr": spell_icao(summary.get("destination")),
+                    "trans_altitude": summary.get("transition_altitude_ft"),
+                    "squawk": getattr(self.state, "squawk", ""),
+                }
+                return {
+                    "action": phrase(command, self.state.pilot_language(), **self.act_data),
+                    "_command": command,
+                }
+            command = "fp_not_loaded"
+            self.act_data = {}
+            return {
+                "action": phrase(command, self.state.pilot_language(), **self.act_data),
+                "_command": command,
+            }
+
         if command in PILOT_PHRASES:
-            return phrase(command, self.state.pilot_language(), callsign=self.state.callsign,
-                          freq=self.frequency or self.state.curr_freq())
+            return {
+                "action": phrase(
+                    command,
+                    self.state.pilot_language(),
+                    callsign=self.state.callsign,
+                    freq=self.frequency or self.state.curr_freq(),
+                ),
+                "_command": command,
+            }
+
         return None
 
-    def play_dialogue(self, command, pilot_message, on_response):
-        # La voz ATC se reserva con la misma regla de exclusividad que ATIS.
-        from modules.tts import voice_language
-        frequency = self.frequency or self.state.curr_freq()
-        voice = self.state.voice_for_frequency(frequency)
-        lang = "ES" if voice_language(voice) == "es" else "EN"
-        response = atc_response(command, lang, callsign=self.state.callsign)
-        stop = threading.Event()
-        speak(pilot_message, self.state.pilot_voice(), stop)
-        if response and voice:
-            on_response(response)
-            speak(response, voice, stop, radio=True)
-
-
+    def play_dialogue(self, command, pilot_message, on_response, on_finished):
+        # on_finished se emite después de que termine el proceso de audio ATC.
+        try:
+            from modules.tts import voice_language
+            frequency = self.frequency or self.state.curr_freq()
+            voice = self.state.voice_for_frequency(frequency)
+            lang = "ES" if voice_language(voice) == "es" else "EN"
+            response = atc_response(command, lang, **self.act_data)
+            stop = threading.Event()
+            speak(pilot_message.get("action", "") if isinstance(pilot_message, dict) else pilot_message, self.state.pilot_voice(), stop)
+            if response and voice:
+                callsign = self.state.callsign
+                if callsign and not response.lower().startswith(callsign.lower()):
+                    response = f"{callsign}, {response}"
+                on_response(response)
+                speak(response, voice, stop, radio=True)
+                on_finished(response)
+                return
+        except Exception as exc:
+            print(f"Error en el diálogo: {exc}")
+        on_finished(None)
 
     def get_actions(self):
         return self.curr_actions
+
 

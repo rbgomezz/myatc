@@ -3,6 +3,7 @@ from PySide6.QtCore import QLocale, QPoint, QRectF, QSize, Qt
 from PySide6.QtGui import QColor, QIcon, QPainter, QPen, QPixmap
 from PySide6.QtWidgets import (
     QComboBox,
+    QCheckBox,
     QFormLayout,
     QLineEdit,
     QSpinBox,
@@ -101,6 +102,9 @@ class SettingsWindow(QMainWindow):
                               ("Voz del piloto", self.voice_combo)):
             widget.setMinimumHeight(34)
             form.addRow(label, widget)
+        self.manual_readback = QCheckBox("Colación manual")
+        self.manual_readback.setChecked(self.state.settings.manual_readback)
+        form.addRow("Comunicaciones", self.manual_readback)
         layout.addLayout(form)
         layout.addStretch()
 
@@ -134,6 +138,7 @@ class SettingsWindow(QMainWindow):
             self.ncomms_input.value(),
             pilot_lang=self.language_combo.currentData(),
             pilot_voice=self.voice_combo.currentText(),
+            manual_readback=self.manual_readback.isChecked(),
         )
         if old_voice != self.state.pilot_home_voice():
             with self.state._voice_lock:

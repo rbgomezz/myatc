@@ -3,7 +3,51 @@ import threading
 from modules.tts import VOICES, country_at, voices_for_country
 from modules.settings import load_settings
 from modules.live_receiver import XPData
+from modules.flight_plan import get_flight_plan, flight_plan
 
+import random
+
+# Códigos reservados/especiales habituales (emergencia, VFR/IFR genéricos, militar, nacionales)
+RESERVED_SQUAWKS: set[str] = {
+    # Universales / especiales
+    "0000",  # No discreto / fallo / interceptación según región
+    "1000",  # Mode S / no discreto ICAO / IFR Canadá
+    "1200",  # VFR EE. UU./Canadá
+    "1202",  # Planeadores VFR (EE. UU./Canadá)
+    "1255",  # Incendios (EE. UU.)
+    "1277",  # SAR VFR (EE. UU.)
+    "2000",  # Entrada sin código / IFR no controlado
+    "4000",  # Militar / áreas restringidas (EE. UU.)
+    "7000",  # VFR conspicuity (Europa/Reino Unido)
+    "7400",  # Pérdida de enlace UAS
+    "7500",  # Interferencia ilícita / secuestro
+    "7600",  # Fallo de comunicaciones
+    "7700",  # Emergencia general
+    "7777",  # Interceptación militar (EE. UU.)
+    # Ejemplos nacionales/operativos frecuentes (p. ej. UK/DE)
+    "0020", "0021", "0022", "0023", "0024", "0025", "0030", "0032", "0033",
+    "7001", "7002", "7003", "7004", "7005", "7006", "7007", "7010",
+}
+
+def gen_squawk(
+    *,
+    exclude: set[str] | None = None,
+    allow_non_discrete: bool = False,
+    octal_only: bool = True,
+) -> str:
+    """Devuelve un código squawk de 4 caracteres evitando reservados."""
+    blocked = set(RESERVED_SQUAWKS)
+    if exclude:
+        blocked.update(exclude)
+
+    digits = "01234567" if octal_only else "0123456789"
+    while True:
+        code = "".join(random.choice(digits) for _ in range(4))
+        if code in blocked:
+            continue
+        if not allow_non_discrete and code.endswith("00"):
+            continue
+        return code
 
 class Comm:
     def __init__(self, commid: int = 1):
@@ -36,9 +80,19 @@ class State:
         self.flight_phase = "" # preflight, taxi, take-off, climb, cruise, descent, approach, landing, arrival
         self._phase_sample: tuple[float, float] | None = None
         self.flying = True
-        self.callsign = "Capitán Salami"
+        self.callsign = "Aircraft"
+        self.flight_plan = None
+        self.flight_plan_loaded = False
+        self.squawk = "0000"
 
-
+    def load_fp(self):
+        self.flight_plan = flight_plan(get_flight_plan(self.settings))
+        self.callsign = self.flight_plan.callsign
+        self.squawk = gen_squawk()
+        self.flight_plan_loaded = True
+        print(self.squawk)
+        return isinstance(self.flight_plan, flight_plan)
+    
     def pilot_home_voice(self):
         selected = self.settings.pilot_voice
         if any(v["id"] == selected for v in VOICES):

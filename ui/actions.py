@@ -1,8 +1,9 @@
 import sys
 import threading
 from modules.tts import speak
+from modules.frases import readback
 from typing import Any
-from PySide6.QtCore import QObject, Qt, Signal
+from PySide6.QtCore import QObject, Qt, Signal, QTimer
 from modules.state import State
 from modules.freq_actions import Actions
 from PySide6.QtWidgets import (
@@ -21,12 +22,19 @@ from ui.log import LogUI
 
 class ActionsUI(QObject):
     atis_message = Signal(str)
+    dialogue_finished = Signal(object)
+    readback_ready = Signal(bool)
+    readback_finished = Signal()
 
     def __init__(self, layout: QVBoxLayout, log_ui: LogUI, freq_type: str, state: State, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.layout = layout
         self.log_ui = log_ui
         self.freq_type = freq_type
+        self.waiting = False
+        self.pending_readback = None
+        self.dialogue_finished.connect(self._dialogue_finished)
+        self.readback_finished.connect(self._finish_readback)
         self.atis_message.connect(self.log_ui.append_log, Qt.ConnectionType.QueuedConnection)
         self.actions = Actions(freq_type, state, on_atis=self.atis_message.emit)
         self.actions_list = self.actions.get_actions()
@@ -79,6 +87,8 @@ class ActionsUI(QObject):
 
     def display_actions(self) -> None:
         self._clear_action_buttons()
+        if self.waiting:
+            return
         for action_name, action_command in self.actions_list.items():
             action_button = QPushButton(action_name)
             action_button.setMinimumHeight(36)
@@ -86,8 +96,48 @@ class ActionsUI(QObject):
             self.buttons_layout.addWidget(action_button)
 
     def _on_action_clicked(self, action_command: Any) -> None:
+        if self.waiting:
+            return
         result = self.actions.execute_action(action_command)
-        self.log_ui.append_log(f"Action triggered: {result}")
-        if isinstance(result, str):
-            threading.Thread(target=self.actions.play_dialogue,
-                             args=(action_command, result, self.atis_message.emit), daemon=True).start()
+        if not isinstance(result, dict):
+            self.log_ui.append_log(f"Action triggered: {action_command} (sin resultado)")
+            return
+        self.log_ui.append_log(f"Action triggered: {result.get('action')}")
+        self.waiting = True
+        self.display_actions()
+        threading.Thread(
+            target=self.actions.play_dialogue,
+            args=(result.get("_command"), result, self.atis_message.emit, self.dialogue_finished.emit),
+            daemon=True,
+        ).start()
+    def _dialogue_finished(self, response):
+        if not response:
+            self._finish_readback()
+            return
+        self.pending_readback = readback(response, self.actions.state.callsign)
+        if self.actions.state.settings.manual_readback:
+            self.readback_ready.emit(True)
+        else:
+            QTimer.singleShot(2000, self.perform_readback)
+
+    def perform_readback(self):
+        if not self.pending_readback:
+            return
+        message = self.pending_readback
+        self.pending_readback = None
+        self.readback_ready.emit(False)
+        self.log_ui.append_log(f"Piloto: {message}")
+
+        def play():
+            try:
+                speak(message, self.actions.state.pilot_voice(), threading.Event())
+            finally:
+                self.readback_finished.emit()
+
+        threading.Thread(target=play, daemon=True).start()
+
+    def _finish_readback(self):
+        self.pending_readback = None
+        self.waiting = False
+        self.readback_ready.emit(False)
+        self.display_actions()

@@ -164,10 +164,16 @@ class MainWindow(QMainWindow):
         self.settings_btn.setFixedSize(QSize(36, 36))
         self.settings_btn.setToolTip("Ajustes")
         self.settings_btn.clicked.connect(self._on_settings_clicked)
-        left_layout.addWidget(
-            self.settings_btn,
-            alignment=Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignBottom,
-        )
+        bottom_buttons = QHBoxLayout()
+        bottom_buttons.addWidget(self.settings_btn)
+        self.readback_btn = QPushButton("Colación")
+        self.readback_btn.setMinimumHeight(36)
+        self.readback_btn.hide()
+        self.readback_btn.clicked.connect(self.actions_ui.perform_readback)
+        self.actions_ui.readback_ready.connect(self.readback_btn.setVisible)
+        bottom_buttons.addWidget(self.readback_btn)
+        bottom_buttons.addStretch()
+        left_layout.addLayout(bottom_buttons)
 
         self.init_freqs()
         self.logs.append_log("Bienvenido al simulador de ATC. Seleccione una frecuencia para comenzar.")
